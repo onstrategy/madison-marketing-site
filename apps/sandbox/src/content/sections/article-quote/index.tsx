@@ -60,7 +60,13 @@ export default function ArticleQuoteSection({
               />
             ) : null}
             <div>
-              <blockquote className="text-balance font-serif text-2xl font-medium italic tracking-tight text-primary">
+              <blockquote
+                className={
+                  flush
+                    ? "text-pretty font-serif text-xl font-medium leading-relaxed tracking-tight text-primary"
+                    : "text-balance font-serif text-2xl font-medium italic tracking-tight text-primary"
+                }
+              >
                 {quote}
               </blockquote>
               {attribution ? (
