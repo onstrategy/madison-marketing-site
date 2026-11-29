@@ -78,22 +78,24 @@ export function Hero() {
         aria-hidden
         className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-app to-transparent"
       />
+      {/* Announcement bar — full width, tucked directly under the fixed nav */}
+      <div className="absolute inset-x-0 top-[69px] bg-brand px-gutter py-2.5 text-center text-sm text-brand-fg">
+        <p className="mx-auto max-w-3xl text-pretty">
+          Announcing additional investment to tackle the public records crisis.{" "}
+          <a
+            href="/madison-ai-secures-new-funding/"
+            className="whitespace-nowrap font-semibold underline underline-offset-4"
+          >
+            Read more →
+          </a>
+        </p>
+      </div>
 
       {/* pb-15/pt-27 (down from 22/38, ~30% less): mobile-only — sm and up
           restore the original values, lg still overrides on top of those. */}
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-gutter pb-15 pt-27 sm:pb-22 sm:pt-38 lg:grid-cols-2 lg:gap-8 lg:px-0 lg:pb-38 lg:pt-54">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-gutter pb-15 pt-40 sm:pb-22 sm:pt-38 lg:grid-cols-2 lg:gap-8 lg:px-0 lg:pb-38 lg:pt-54">
         {/* Left — the message */}
         <div>
-          <Reveal>
-            <a
-              href="/madison-ai-secures-new-funding/"
-              className="inline-flex items-center gap-2.5 rounded-full border border-default bg-surface px-3.5 py-1.5 text-sm text-secondary shadow-xs transition-colors hover:border-active"
-            >
-              <span className="size-1.5 rounded-full bg-info" />
-              Madison AI secures funding to tackle records
-              <span className="font-medium text-brand-accent">Read more →</span>
-            </a>
-          </Reveal>
           <Reveal delay={60}>
             <h1 className="mt-7 max-w-xl text-balance font-serif text-4xl font-medium tracking-tight text-primary md:text-5xl">
               Dedicated AI for{" "}
