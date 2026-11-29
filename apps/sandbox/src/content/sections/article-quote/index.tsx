@@ -8,6 +8,8 @@ const ArticleQuoteInputSchema = z
   .object({
     quote: NonEmptyStringSchema,
     attribution: NonEmptyStringSchema.optional(),
+    // Run into the neighbouring sections without a border or large gap.
+    flush: z.boolean().optional(),
     portrait: z
       .object({
         asset: NonEmptyStringSchema,
@@ -37,9 +39,16 @@ export default function ArticleQuoteSection({
   quote,
   attribution,
   portrait,
+  flush,
 }: ArticleQuoteProps) {
   return (
-    <section className="border-b border-default bg-surface px-gutter py-14 sm:py-20">
+    <section
+      className={
+        flush
+          ? "bg-app px-gutter py-5 sm:py-6"
+          : "border-b border-default bg-surface px-gutter py-14 sm:py-20"
+      }
+    >
       <div className="mx-auto max-w-3xl">
         <Reveal>
           <figure className="flex flex-col items-center gap-8 rounded-2xl border border-default bg-panel p-8 text-center sm:flex-row sm:text-left lg:p-10">

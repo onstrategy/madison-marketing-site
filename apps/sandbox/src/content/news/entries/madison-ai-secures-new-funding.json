@@ -20,7 +20,8 @@
       "type": "article-hero",
       "props": {
         "category": "Company Update",
-        "title": "Madison AI Secures New Funding to Tackle the Public Records Crisis"
+        "title": "Madison AI Secures New Funding to Tackle the Public Records Crisis",
+        "subtitle": "Existing investors, led by CreativeCo, increased their investment without a formal raise. The company also launches AI video redaction."
       }
     },
     {
@@ -37,9 +38,9 @@
               }
             ],
             "emphasis": true
-          },
-          "Existing investors, led by CreativeCo, increased their investment without a formal raise. The company also launches AI video redaction."
-        ]
+          }
+        ],
+        "flush": true
       }
     },
     {
@@ -50,7 +51,8 @@
         "paragraphs": [
           "The company did not run a formal raise, instead tapping existing investors to increase their investment after seeing customer results from Madison AI’s public records fulfillment model.",
           "Madison AI has analyzed public records request logs from more than 100 jurisdictions. Most saw request volume grow about 30% year over year for the past three years, and about 10% of requests over the past year showed signs of AI generation."
-        ]
+        ],
+        "flush": true
       }
     },
     {
@@ -61,7 +63,8 @@
         "portrait": {
           "asset": "erica-olsen-headshot.jpg",
           "alt": "Erica Olsen"
-        }
+        },
+        "flush": true
       }
     },
     {
@@ -70,7 +73,8 @@
         "variant": "announcement",
         "paragraphs": [
           "Madison AI’s records model handles request intake and triage, flags AI-generated and duplicative requests, finds records across an agency’s systems, and AI-assists the redaction process. A transparency portal also delivers records directly to residents for routine requests. Customers have reduced the number of requests requiring staff fulfillment by about 30% and cut more than three hours from their current fulfillment times."
-        ]
+        ],
+        "flush": true
       }
     },
     {
@@ -81,7 +85,8 @@
         "portrait": {
           "asset": "travis-parsons.avif",
           "alt": "Travis Parsons"
-        }
+        },
+        "flush": true
       }
     },
     {
@@ -93,7 +98,8 @@
           "The new capability automatically obscures faces, license plates and other personal details in agency footage. Like the rest of the records model, it runs within the agency’s own cloud environment. No record is released by AI. Staff and attorneys review and approve every record, with each step captured in an audit trail.",
           "Public records is one of several models on Madison AI’s platform. Each city or county gets AI it owns, built from its own institutional knowledge, with models for staff reports, meeting preparation, procurement, planning and finance.",
           "Madison AI is deploying its records workflows with Washoe County, Nevada; the cities of Culver City, Indian Wells and Moreno Valley, California; and the Village of Glenview, Illinois. Madison AI will share more at the GovAI Coalition Summit, December 9-10, 2026, in San Jose, CA."
-        ]
+        ],
+        "flush": true
       }
     },
     {
@@ -113,10 +119,14 @@
               }
             ]
           }
-        ]
+        ],
+        "flush": true
       }
     },
-    { "type": "client-logos", "props": {} },
+    {
+      "type": "client-logos",
+      "props": {}
+    },
     {
       "type": "news-cta",
       "props": {

@@ -60,6 +60,8 @@ const ArticleCopyPropsSchema = z
   .object({
     variant: z.enum(["editorial", "announcement"]).default("editorial"),
     heading: NonEmptyStringSchema.optional(),
+    // Run into the neighbouring sections without a border or large gap.
+    flush: z.boolean().optional(),
     paragraphs: z.array(ArticleParagraphSchema).default([]),
     items: z.array(ArticleListItemSchema).default([]),
     // "stats" renders items as a prominent number grid (label as the big
@@ -165,9 +167,15 @@ export default function ArticleCopySection({
   itemsLayout,
   callout,
   variant,
+  flush,
 }: ArticleCopyProps) {
   return (
-    <section className="border-b border-default bg-app px-gutter py-14 sm:py-20">
+    <section
+      className={cn(
+        "bg-app px-gutter",
+        flush ? "py-5 sm:py-6" : "border-b border-default py-14 sm:py-20",
+      )}
+    >
       <div className="mx-auto max-w-3xl">
         <Reveal>
           {heading ? (
