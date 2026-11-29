@@ -1,0 +1,139 @@
+{
+  "id": "madison-ai-secures-new-funding",
+  "path": "/madison-ai-secures-new-funding/",
+  "order": 1,
+  "category": "Company",
+  "sourceUrl": "https://www.madisonai.com/madison-ai-secures-new-funding",
+  "metadata": {
+    "title": "Madison AI Secures New Funding to Tackle the Public Records Crisis",
+    "description": "Existing investors, led by CreativeCo Capital, increased their investment in Madison AI without a formal raise. The company also launches AI video redaction.",
+    "seoTitle": "Madison AI Secures New Funding to Tackle the Public Records Crisis"
+  },
+  "card": {
+    "title": "Madison AI Secures New Funding to Tackle the Public Records Crisis",
+    "description": "Existing investors, led by CreativeCo, increased their investment. Madison AI also launches AI video redaction.",
+    "imageAsset": "madison-ai-funding-2026-card.jpg",
+    "imageAlt": "Madison AI secures new funding to tackle the public records crisis"
+  },
+  "sections": [
+    {
+      "type": "article-hero",
+      "props": {
+        "category": "Company Update",
+        "title": "Madison AI Secures New Funding to Tackle the Public Records Crisis",
+        "subtitle": "Existing investors, led by CreativeCo, increased their investment without a formal raise. The company also launches AI video redaction."
+      }
+    },
+    {
+      "type": "article-copy",
+      "props": {
+        "variant": "announcement",
+        "paragraphs": [
+          {
+            "content": [
+              {
+                "type": "link",
+                "text": "Read the full press release",
+                "href": "/press/madison-ai-funding-press-release-2026.pdf"
+              }
+            ],
+            "emphasis": true
+          }
+        ],
+        "flush": true
+      }
+    },
+    {
+      "type": "article-copy",
+      "props": {
+        "variant": "announcement",
+        "heading": "RENO, NV, November 30, 2026 — Madison AI, which builds a platform of purpose-built AI models for local governments, closed a new funding round led by growth equity firm CreativeCo Capital, with participation from GovTech Ventures, BarronKent, Granicus co-founder Tom Spengler and other investors.",
+        "paragraphs": [
+          "The company did not run a formal raise, instead tapping existing investors to increase their investment after seeing customer results from Madison AI’s public records fulfillment model.",
+          "Madison AI has analyzed public records request logs from more than 100 jurisdictions. Most saw request volume grow about 30% year over year for the past three years, and about 10% of requests over the past year showed signs of AI generation."
+        ],
+        "flush": true
+      }
+    },
+    {
+      "type": "article-quote",
+      "props": {
+        "quote": "“Records requests are getting larger, more complex and, with AI, faster to file. Fulfilling them still means staff searching email and databases and redacting line by line. It’s a painful, time-intensive process that cannot keep up with the explosion in volume. This investment lets us keep building tools that handle that work, so clerks can get back to serving their communities.”",
+        "attribution": "Erica Olsen, CEO of Madison AI",
+        "portrait": {
+          "asset": "erica-olsen-headshot.jpg",
+          "alt": "Erica Olsen"
+        },
+        "flush": true
+      }
+    },
+    {
+      "type": "article-copy",
+      "props": {
+        "variant": "announcement",
+        "paragraphs": [
+          "Madison AI’s records model handles request intake and triage, flags AI-generated and duplicative requests, finds records across an agency’s systems, and AI-assists the redaction process. A transparency portal also delivers records directly to residents for routine requests. Customers have reduced the number of requests requiring staff fulfillment by about 30% and cut more than three hours from their current fulfillment times."
+        ],
+        "flush": true
+      }
+    },
+    {
+      "type": "article-quote",
+      "props": {
+        "quote": "“Madison AI’s customers made the case for this round. Cities face a public records workload they cannot staff their way out of, and Madison AI is helping them meet it while making transparency easier for residents.”",
+        "attribution": "Travis Parsons, Managing Partner, CreativeCo Capital",
+        "portrait": {
+          "asset": "travis-parsons.avif",
+          "alt": "Travis Parsons"
+        },
+        "flush": true
+      }
+    },
+    {
+      "type": "article-copy",
+      "props": {
+        "variant": "announcement",
+        "heading": "Madison AI also launches AI video redaction.",
+        "paragraphs": [
+          "The new capability automatically obscures faces, license plates and other personal details in agency footage. Like the rest of the records model, it runs within the agency’s own cloud environment. No record is released by AI. Staff and attorneys review and approve every record, with each step captured in an audit trail.",
+          "Public records is one of several models on Madison AI’s platform. Each city or county gets AI it owns, built from its own institutional knowledge, with models for staff reports, meeting preparation, procurement, planning and finance.",
+          "Madison AI is deploying its records workflows with Washoe County, Nevada; the cities of Culver City, Indian Wells and Moreno Valley, California; and the Village of Glenview, Illinois. Madison AI will share more at the GovAI Coalition Summit, December 9-10, 2026, in San Jose, CA."
+        ],
+        "flush": true
+      }
+    },
+    {
+      "type": "article-copy",
+      "props": {
+        "variant": "announcement",
+        "heading": "About Madison AI",
+        "paragraphs": [
+          "Madison AI builds closed, secure AI platforms exclusively for local governments. Co-founded with Washoe County, Nevada, Madison turns an agency’s institutional knowledge into AI the agency owns, with assistants for public records, staff reports, procurement, community development, and meeting preparation. More than 80 cities and counties use Madison AI today.",
+          {
+            "content": [
+              "Media contact: Heyden Enochson, Head of GTM, Madison AI, 775-722-7436, Heyden@MadisonAI.com. ",
+              {
+                "type": "link",
+                "text": "Read the full press release (PDF)",
+                "href": "/press/madison-ai-funding-press-release-2026.pdf"
+              }
+            ]
+          }
+        ],
+        "flush": true
+      }
+    },
+    {
+      "type": "client-logos",
+      "props": {}
+    },
+    {
+      "type": "news-cta",
+      "props": {
+        "title": "Book a demo today",
+        "description": "Fill in the form below, and our team will get back to you within one business day.",
+        "primaryCta": "Book a demo"
+      }
+    }
+  ]
+}

@@ -5,22 +5,22 @@
   "category": "Team",
   "sourceUrl": "https://www.madisonai.com/tom-spangler",
   "metadata": {
-    "title": "Tom Spangler - Member and Advisor - Madison AI",
-    "description": "GovTech leader and Granicus co-founder Tom Spangler joins Madison AI as a board member and advisor to support people-centered government innovation.",
-    "seoTitle": "Tom Spangler - Member and Advisor - Madison AI"
+    "title": "Tom Spengler - Member and Advisor - Madison AI",
+    "description": "GovTech leader and Granicus co-founder Tom Spengler joins Madison AI as a board member and advisor to support people-centered government innovation.",
+    "seoTitle": "Tom Spengler - Member and Advisor - Madison AI"
   },
   "card": {
-    "title": "Tom Spangler Joins Madison AI as Board Member and Advisor",
+    "title": "Tom Spengler Joins Madison AI as Board Member and Advisor",
     "description": "To advance Madison AI's growth and impact",
     "imageAsset": "tom-spangler-card.avif",
-    "imageAlt": "Tom Spangler joins Madison AI as Board Member and Advisor"
+    "imageAlt": "Tom Spengler joins Madison AI as Board Member and Advisor"
   },
   "sections": [
     {
       "type": "article-hero",
       "props": {
         "category": "Team Update",
-        "title": "Tom Spangler Joins Madison AI as Board Member and Advisor"
+        "title": "Tom Spengler Joins Madison AI as Board Member and Advisor"
       }
     },
     {
@@ -59,10 +59,10 @@
       "type": "article-quote",
       "props": {
         "quote": "“Madison AI has quickly distinguished itself as one of the most exciting and purposeful companies in the space. Their focus on empowering government teams aligns with my belief in people-centered innovation. I’m excited to support a team that is truly committed to improving how government works.”",
-        "attribution": "Tom Spangler - Board Member and Advisor",
+        "attribution": "Tom Spengler - Board Member and Advisor",
         "portrait": {
           "asset": "tom-spangler.avif",
-          "alt": "Tom Spangler"
+          "alt": "Tom Spengler"
         }
       }
     },

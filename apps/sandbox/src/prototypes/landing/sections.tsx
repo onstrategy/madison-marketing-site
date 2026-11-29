@@ -141,10 +141,12 @@ export function Nav({
   sectionAware = false,
   overDarkHero = false,
   activeNavItem,
+  className,
 }: {
   sectionAware?: boolean;
   overDarkHero?: boolean;
   activeNavItem?: ActiveNavItem;
+  className?: string;
 }) {
   const { pathname } = useLocation();
   const activePath = pathname === "/" ? pathname : pathname.replace(/\/+$/, "");
@@ -158,7 +160,7 @@ export function Nav({
   const platformActive = activePath === "/landing";
 
   return (
-    <Navbar contentClassName="mx-auto max-w-6xl" sectionAware={sectionAware} overDarkHero={overDarkHero}>
+    <Navbar contentClassName="mx-auto max-w-6xl" sectionAware={sectionAware} overDarkHero={overDarkHero} className={className}>
       <NavbarBrand href="/">
         {/* ~13% smaller on phones only (w-41 vs. the default w-47) so the
             lockup doesn't crowd the "Book a demo" button in the same bar;

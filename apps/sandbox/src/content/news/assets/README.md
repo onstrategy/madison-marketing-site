@@ -26,3 +26,4 @@ legacy Webflow CDN at runtime.
 | `most-innovative-solution-hero.avif` | `https://cdn.prod.website-files.com/691d9787eade11d4963fe1d2/6931cfb3dde4c63aef84935b_CivStart.avif` |
 | `cost-of-generic-ai-in-local-government.jpg` | Supplied directly by the contributor (title-card graphic) — no external source |
 | `cost-of-generic-ai-in-local-government-hero.jpg` | Cropped and converted to black & white from a photo by Mark McLaughlin on Unsplash (free to use under the [Unsplash License](https://unsplash.com/license)): `https://unsplash.com/photos/8_UDWAPHISM` |
+| `madison-ai-funding-2026-card.jpg` | Generated in-house (title-card graphic for the November 2026 funding announcement) — no external source |
