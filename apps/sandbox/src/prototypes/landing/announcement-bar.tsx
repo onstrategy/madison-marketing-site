@@ -32,8 +32,8 @@ export function AnnouncementBar() {
       ref={ref}
       className="bg-brand px-gutter py-2.5 text-center text-sm text-brand-fg"
     >
-      <p className="mx-auto max-w-3xl text-pretty">
-        Announcing additional investment to tackle the public records crisis.{" "}
+      <p className="mx-auto max-w-4xl text-pretty">
+        Announcing additional investment to tackle the public records crisis, plus the launch of AI video redaction.{" "}
         <a
           href="/madison-ai-secures-new-funding/"
           className="whitespace-nowrap font-semibold underline underline-offset-4"
