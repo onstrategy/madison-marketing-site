@@ -90,8 +90,8 @@ export function Hero() {
               className="inline-flex items-center gap-2.5 rounded-full border border-default bg-surface px-3.5 py-1.5 text-sm text-secondary shadow-xs transition-colors hover:border-active"
             >
               <span className="size-1.5 rounded-full bg-info" />
-              Madison AI secures new funding
-              <span className="font-medium text-brand-accent">Read more →</span>
+              New funding to tackle the public records crisis
+              <span className="font-medium text-brand-accent">Read the news →</span>
             </a>
           </Reveal>
           <Reveal delay={60}>
