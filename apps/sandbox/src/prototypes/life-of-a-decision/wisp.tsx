@@ -1,7 +1,7 @@
 import { H, W, clamp, ease, lerp, token } from "./engine";
 
 // ============================================================================
-// The wisp — the decision itself, drawn as a soft ribbon of neon-blue air.
+// The wisp — the decision itself, drawn as a glowing orb of neon-blue light.
 //
 // It is the one character in the deck: it rises from the resident's question,
 // travels through every document the decision touched, and settles into the
@@ -10,7 +10,7 @@ import { H, W, clamp, ease, lerp, token } from "./engine";
 //
 // A wisp follows a path through stage waypoints. `head` (0..1) is how far
 // along that path its leading orb has travelled; the scenes animate that one
-// number. Everything else — the gentle wave, the taper, the breathing orb — is
+// number. Everything else — the gentle wave and the breathing orb — is
 // derived here from the ambient clock, so a wisp that is "holding" while the
 // speaker talks still looks alive.
 // ============================================================================
@@ -108,8 +108,6 @@ interface WispProps {
   /** Ambient clock, in seconds. */
   g: number;
   opacity?: number;
-  /** Length of the bright ribbon behind the orb, in stage pixels. */
-  ribbon?: number;
   /** Wave amplitude, in stage pixels. */
   amp?: number;
   /** A settled wisp: an even glowing line with no taper. */
@@ -123,7 +121,6 @@ export function Wisp({
   head,
   g,
   opacity = 1,
-  ribbon = 360,
   amp = 9,
   line = false,
   orb = true,
@@ -191,50 +188,14 @@ export function Wisp({
   // A travelling wisp leaves no trail: once it has moved on, it is gone.
   if (!orb) return null;
 
-  // The glow: a short feathered tail behind the orb, built from short chunks
-  // that widen and brighten toward the head and fade to nothing behind it.
-  // It draws itself in as the wisp sets off, and pulls in under the orb as
-  // the wisp comes to rest at the end of its path.
-  const settle = clamp((1 - head) / 0.1, 0.12, 1);
-  const ribbonCount = Math.min(
-    points.length,
-    Math.max(2, Math.round((ribbon * settle) / SPACING)),
-  );
-  const ribbonPts = points.slice(points.length - ribbonCount);
-  const CHUNKS = 18;
-  const chunks: { pts: string; f: number }[] = [];
-  for (let k = 0; k < CHUNKS; k++) {
-    const from = Math.floor((k / CHUNKS) * (ribbonPts.length - 1));
-    const to = Math.floor(((k + 1) / CHUNKS) * (ribbonPts.length - 1));
-    if (to > from) {
-      chunks.push({ pts: join(ribbonPts.slice(from, to + 1)), f: (k + 1) / CHUNKS });
-    }
-  }
-
+  // Just the glowing orb, with no tail behind it: a soft halo that breathes,
+  // a bright body and a pale core.
   return (
-    <svg width={W} height={H} style={svg} fill="none" strokeLinecap="round" strokeLinejoin="round">
-      {chunks.map((chunk) => (
-        <polyline
-          key={`glow-${chunk.f}`}
-          points={chunk.pts}
-          stroke={blue}
-          strokeWidth={lerp(8, 60, chunk.f)}
-          opacity={0.14 * Math.pow(chunk.f, 2)}
-        />
-      ))}
-      {chunks.map((chunk) => (
-        <polyline
-          key={chunk.f}
-          points={chunk.pts}
-          stroke={blue}
-          strokeWidth={lerp(1.6, 13, chunk.f)}
-          opacity={Math.pow(chunk.f, 2.2)}
-        />
-      ))}
-      <circle cx={tip[0]} cy={tip[1]} r={76 * breath} fill={blue} opacity={0.08} />
-      <circle cx={tip[0]} cy={tip[1]} r={40 * breath} fill={blue} opacity={0.2} />
-      <circle cx={tip[0]} cy={tip[1]} r={18} fill={blue} />
-      <circle cx={tip[0]} cy={tip[1]} r={10} fill={core} />
+    <svg width={W} height={H} style={svg} fill="none">
+      <circle cx={tip[0]} cy={tip[1]} r={120 * breath} fill={blue} opacity={0.08} />
+      <circle cx={tip[0]} cy={tip[1]} r={66 * breath} fill={blue} opacity={0.2} />
+      <circle cx={tip[0]} cy={tip[1]} r={30} fill={blue} />
+      <circle cx={tip[0]} cy={tip[1]} r={16} fill={core} />
     </svg>
   );
 }
