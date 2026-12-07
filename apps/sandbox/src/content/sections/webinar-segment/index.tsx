@@ -1,5 +1,17 @@
 import { useState } from "react";
-import { ChevronDown, Play } from "lucide-react";
+import {
+  BookOpen,
+  ChevronDown,
+  ClipboardList,
+  ListChecks,
+  MessagesSquare,
+  Play,
+  ShieldCheck,
+  SlidersHorizontal,
+  TimerOff,
+  UserCheck,
+  Wrench,
+} from "lucide-react";
 import { z } from "zod";
 import { cn } from "@madison/ui/utils";
 import { resolveWebinarAsset } from "../../webinars/assets";
@@ -39,6 +51,44 @@ const WebinarVideoSchema = z
   .object({
     title: NonEmptyStringSchema,
     wistiaId: WistiaIdSchema,
+    // Shown next to the play button in place of the standard line, for a
+    // segment with more than one clip.
+    label: NonEmptyStringSchema.optional(),
+    // Where playback begins, for a clip that is a chapter of a longer video.
+    startSeconds: z.number().int().positive().optional(),
+  })
+  .strict();
+
+// The icons a subsection title can carry, by the name entries use for them.
+const SUBSECTION_ICONS = {
+  "book-open": BookOpen,
+  "clipboard-list": ClipboardList,
+  "list-checks": ListChecks,
+  "messages-square": MessagesSquare,
+  "shield-check": ShieldCheck,
+  "sliders-horizontal": SlidersHorizontal,
+  "timer-off": TimerOff,
+  "user-check": UserCheck,
+  wrench: Wrench,
+} as const;
+
+const WebinarSubsectionIconSchema = z.enum([
+  "book-open",
+  "clipboard-list",
+  "list-checks",
+  "messages-square",
+  "shield-check",
+  "sliders-horizontal",
+  "timer-off",
+  "user-check",
+  "wrench",
+]);
+
+const WebinarSubsectionSchema = z
+  .object({
+    icon: WebinarSubsectionIconSchema.optional(),
+    heading: NonEmptyStringSchema,
+    paragraphs: z.array(NonEmptyStringSchema).min(1),
   })
   .strict();
 
@@ -75,6 +125,7 @@ const WebinarSegmentInputSchema = z
     eyebrow: NonEmptyStringSchema.optional(),
     heading: NonEmptyStringSchema,
     paragraphs: z.array(NonEmptyStringSchema).default([]),
+    subsections: z.array(WebinarSubsectionSchema).default([]),
     items: z.array(WebinarListItemSchema).default([]),
     quotes: z.array(WebinarQuoteInputSchema).default([]),
     videos: z.array(WebinarVideoSchema).default([]),
@@ -97,6 +148,7 @@ const WebinarSegmentPropsSchema = WebinarSegmentInputSchema.transform(
 type WebinarSegmentProps = z.infer<typeof WebinarSegmentPropsSchema>;
 type WebinarListItem = z.infer<typeof WebinarListItemSchema>;
 type WebinarVideo = z.infer<typeof WebinarVideoSchema>;
+type WebinarSubsection = z.infer<typeof WebinarSubsectionSchema>;
 
 export function parseProps(input: unknown): WebinarSegmentProps {
   return WebinarSegmentPropsSchema.parse(input);
@@ -120,8 +172,10 @@ function SegmentVideo({ video }: { video: WebinarVideo }) {
           {/* The clip's real title still labels the iframe below (for
               assistive tech and the browser tab), but the visible row next to
               the play button is this fixed string on every webinar page —
-              consistent across all segments, not a per-clip headline. */}
-          Watch the webinar segment
+              consistent across all segments, not a per-clip headline. The
+              exception is a segment with several clips, which need telling
+              apart. */}
+          {video.label ?? "Watch the webinar segment"}
         </span>
         <ChevronDown
           aria-hidden="true"
@@ -134,7 +188,7 @@ function SegmentVideo({ video }: { video: WebinarVideo }) {
       {open ? (
         <div className="relative aspect-video border-t border-default">
           <iframe
-            src={`https://fast.wistia.net/embed/iframe/${video.wistiaId}?web_component=true&seo=true`}
+            src={`https://fast.wistia.net/embed/iframe/${video.wistiaId}?web_component=true&seo=true${video.startSeconds ? `&time=${video.startSeconds}` : ""}`}
             title={video.title}
             allow="autoplay; fullscreen; picture-in-picture"
             allowFullScreen
@@ -158,11 +212,38 @@ function ItemContent({ item }: { item: WebinarListItem }) {
   );
 }
 
+function Subsection({ icon, heading, paragraphs }: WebinarSubsection) {
+  const Icon = icon ? SUBSECTION_ICONS[icon] : undefined;
+
+  return (
+    <>
+      <div className="mt-10 flex items-center gap-3.5">
+        {Icon ? (
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-default bg-surface text-brand-accent">
+            <Icon className="size-5" aria-hidden="true" />
+          </span>
+        ) : null}
+        <h3 className="text-balance font-sans text-lg font-semibold tracking-tight text-primary">
+          {heading}
+        </h3>
+      </div>
+      <div className="mt-3 space-y-4">
+        {paragraphs.map((paragraph) => (
+          <p key={paragraph} className="text-pretty leading-relaxed text-secondary">
+            {paragraph}
+          </p>
+        ))}
+      </div>
+    </>
+  );
+}
+
 export default function WebinarSegmentSection({
   anchor,
   eyebrow,
   heading,
   paragraphs,
+  subsections,
   items,
   quotes,
   videos,
@@ -189,6 +270,12 @@ export default function WebinarSegmentSection({
             </div>
           ) : null}
         </Reveal>
+
+        {subsections.map((subsection) => (
+          <Reveal key={subsection.heading} delay={40}>
+            <Subsection {...subsection} />
+          </Reveal>
+        ))}
 
         {items.length > 0 ? (
           <Reveal delay={60}>
@@ -264,7 +351,7 @@ export default function WebinarSegmentSection({
         {videos.length > 0 ? (
           <div className="mt-8 space-y-4">
             {videos.map((video, index) => (
-              <Reveal key={video.wistiaId} delay={140 + index * 30}>
+              <Reveal key={`${video.wistiaId}-${video.startSeconds ?? 0}`} delay={140 + index * 30}>
                 <SegmentVideo video={video} />
               </Reveal>
             ))}
