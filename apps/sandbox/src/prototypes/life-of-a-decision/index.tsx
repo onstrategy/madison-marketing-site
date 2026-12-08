@@ -169,7 +169,7 @@ export function LifeOfADecisionDeck({ extended = false }: { extended?: boolean }
         <Layer theme="dark" opacity={fade(c, S.peers, S.peers)}>
           <Peers c={c} />
         </Layer>
-        <Layer theme="dark" opacity={fade(c, S.hours, S.hours)}>
+        <Layer theme="dark" opacity={fade(c, S.hours, S.weekends)}>
           <Hours c={c} />
         </Layer>
         <Layer theme="dark" opacity={fade(c, S.easy, S.easy)}>

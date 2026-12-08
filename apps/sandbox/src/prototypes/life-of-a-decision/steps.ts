@@ -45,17 +45,19 @@ export const S = {
   peers: 25,
   /** The hours saved across every deployment. */
   hours: 26,
+  /** The hours fall back, and what they mean to staff lands over them. */
+  weekends: 27,
   // 11 · It isn't hard
-  easy: 27,
+  easy: 28,
   // 12 · Close
-  beats: 28,
-  memory: 29,
-  people: 30,
-  /** The logo and tagline on their own, left up as the talk ends. */
-  signOff: 31,
+  beats: 29,
+  memory: 30,
+  people: 31,
+  /** The logo and closing lines on their own, left up as the talk ends. */
+  signOff: 32,
 } as const;
 
-export const TOTAL = 32;
+export const TOTAL = 33;
 
 /**
  * Steps that exist only in the extended version of the talk. The standard
