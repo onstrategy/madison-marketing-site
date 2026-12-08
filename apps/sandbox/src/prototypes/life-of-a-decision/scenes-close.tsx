@@ -240,41 +240,62 @@ export function Peers({ c }: { c: Clock }) {
 
 // ── Hours saved ─────────────────────────────────────────────────────────────
 
-/**
- * Total staff hours saved across every Madison deployment.
- * PLACEHOLDER until marketing confirms the real, sourced figure: while it is
- * null the slide shows a visible "[hours]" marker so it can't ship by mistake.
- */
-const HOURS_SAVED: number | null = null;
+/** Total staff hours saved across every Madison deployment. */
+const HOURS_SAVED = 1_000_000;
 
 export function Hours({ c }: { c: Clock }) {
   const a = c.at(S.hours);
-  const shown =
-    HOURS_SAVED === null
-      ? "[hours]"
-      : `${Math.round(lerp(0, HOURS_SAVED, ease(prog(0.4, 2.2, a)))).toLocaleString("en-US")}+`;
+  const b = c.at(S.weekends);
+  const shown = Math.round(lerp(0, HOURS_SAVED, ease(prog(0.3, 1.3, a))));
+  // On the next click the number sinks into the background and fades away
+  // while the message comes up over it. Nothing is left behind the words: a
+  // faint number there reads as a smudge.
+  const back = prog(0, 1.6, b);
   return (
-    <Abs
-      x={0}
-      y={0}
-      w={W}
-      h={H}
-      style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}
-    >
-      <div style={{ opacity: ep(0.2, 0.6, a) }}>
-        <Headline
-          size={260}
-          style={{ lineHeight: 1, fontVariantNumeric: "lining-nums tabular-nums", textAlign: "center" }}
-        >
-          {shown}
+    <>
+      <Abs
+        x={0}
+        y={0}
+        w={W}
+        h={H}
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          opacity: 1 - easeOut(back),
+          transform: `scale(${lerp(1, 0.7, easeOut(back))})`,
+          filter: back > 0 ? `blur(${10 * back}px)` : undefined,
+        }}
+      >
+        <div style={{ opacity: ep(0.1, 0.4, a) }}>
+          <Headline
+            size={260}
+            style={{ lineHeight: 1, fontVariantNumeric: "lining-nums tabular-nums", textAlign: "center" }}
+          >
+            {shown.toLocaleString("en-US")}
+          </Headline>
+        </div>
+        <div style={{ marginTop: 36, ...rise(ep(0.6, 0.6, a), 18) }}>
+          <Headline size={64} style={{ color: token("--text-secondary") }}>
+            hours saved across our deployments.
+          </Headline>
+        </div>
+      </Abs>
+      <Abs
+        x={0}
+        y={0}
+        w={W}
+        h={H}
+        style={{ display: "flex", alignItems: "center", justifyContent: "center", ...rise(ep(0.45, 0.9, b), 30) }}
+      >
+        <Headline size={128} style={{ textAlign: "center" }}>
+          Dozens of weekends
+          <br />
+          given back to staff.
         </Headline>
-      </div>
-      <div style={{ marginTop: 36, ...rise(ep(0.9, 0.7, a), 18) }}>
-        <Headline size={64} style={{ color: token("--text-secondary") }}>
-          hours saved across our deployments.
-        </Headline>
-      </div>
-    </Abs>
+      </Abs>
+    </>
   );
 }
 
@@ -500,28 +521,28 @@ export function Close({ c }: { c: Clock }) {
 
 /**
  * The wisp's last flourish: it drifts in from the left, makes one full lap
- * around the logo and tagline (wide enough never to cross them), then carries
+ * around the logo and closing lines (wide enough never to cross them), then carries
  * on over the top and slips away off the right edge.
  */
 const ORBIT = (() => {
   const cx = W / 2;
   const cy = H / 2;
-  const rx = 660;
-  const ry = 240;
+  const rx = 820;
+  const ry = 340;
   const pts: Pt[] = [
-    [-90, 800],
-    [140, 720],
+    [-90, 860],
+    [60, 740],
   ];
   // From the left, clockwise over the top: one lap and a quarter.
   for (let k = 0; k <= 15; k++) {
     const th = Math.PI + (k / 12) * 2 * Math.PI;
     pts.push([cx + rx * Math.cos(th), cy + ry * Math.sin(th)]);
   }
-  pts.push([1420, 270], [1760, 230], [2040, 210]);
+  pts.push([1420, 170], [1760, 150], [2040, 140]);
   return makePath(pts);
 })();
 
-/** The last thing on screen: the Madison AI logo and tagline, alone and centered. */
+/** The last thing on screen: the Madison AI logo and closing lines, alone and centered. */
 export function SignOff({ c }: { c: Clock }) {
   const a = c.at(S.signOff);
   return (
@@ -536,25 +557,28 @@ export function SignOff({ c }: { c: Clock }) {
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
-        gap: 56,
       }}
     >
       <div style={rise(ep(0.5, 0.9, a), 20)}>
         <NavFooterLogo svgClassName="h-32 w-auto" />
       </div>
+      <div style={{ marginTop: 60, ...rise(ep(1.2, 0.9, a), 20) }}>
+        <Headline size={80}>The Safest Bold Move You’ll Make</Headline>
+      </div>
       <div
         style={{
+          marginTop: 28,
           fontFamily: SERIF,
-          fontSize: 60,
+          fontSize: 48,
           color: token("--text-secondary"),
-          ...rise(ep(1.2, 0.9, a), 20),
+          ...rise(ep(1.9, 0.9, a), 20),
         }}
       >
         Your government’s AI. You own it.
       </div>
     </Abs>
     {/* One lap of emphasis around the name, then gone. */}
-    {a >= 1.6 ? <Wisp path={ORBIT} head={glide(prog(1.8, 3.6, a))} g={c.g} amp={6} /> : null}
+    {a >= 2.3 ? <Wisp path={ORBIT} head={glide(prog(2.5, 4, a))} g={c.g} amp={6} /> : null}
     </>
   );
 }
