@@ -139,6 +139,13 @@
   to = "/onboarding-electeds/"
   status = 301
 
+# A retired personal booking page; links to it already out there reach the
+# general demo page.
+[[redirects]]
+  from = "/connor"
+  to = "/demo/"
+  status = 301
+
 # React Router emits a generic SPA fallback as well as one real index.html per
 # declared route. Do not route to the SPA fallback: unknown URLs must preserve
 # their URL and return the prerendered Madison 404 with a real HTTP 404 status.

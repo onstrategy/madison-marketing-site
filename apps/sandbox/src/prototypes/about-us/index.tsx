@@ -13,7 +13,6 @@ import kim from "./team/kim.webp";
 import kendal from "./team/kendal.webp";
 import heyden from "./team/heyden.webp";
 import dana from "./team/dana.jpg";
-import connor from "./team/connor.png";
 import reid from "./team/reid.png";
 import liv from "./team/liv.png";
 import sarah from "./team/sarah.png";
@@ -109,13 +108,6 @@ const LEADERSHIP: Person[] = [
     bio: "Former Washoe County Division Director of Housing & Homeless Services.",
     photo: dana,
     linkedin: "https://www.linkedin.com/in/danasearcy/",
-  },
-  {
-    name: "Connor Ferris",
-    title: "AI Solutions Advisor",
-    bio: "Previously at AT&T, Citrix, and ShareFile.",
-    photo: connor,
-    linkedin: "https://www.linkedin.com/in/connorpferris/",
   },
   {
     name: "Reid Weber",
