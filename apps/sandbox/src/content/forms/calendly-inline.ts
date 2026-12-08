@@ -18,10 +18,6 @@ export const CALENDLY_INLINE_WIDGETS = {
     url: "https://calendly.com/d/cwhq-g42-7km/madison-ai-demo-call-with-heyden-enochson",
     description: "Heyden Enochson's demo-call scheduling page, on /heyden",
   },
-  connor: {
-    url: "https://calendly.com/d/cygp-8n6-v65/madison-ai-discovery-call-with-connor-ferris",
-    description: "Connor Ferris's discovery-call scheduling page, on /connor",
-  },
   kendal: {
     url: "https://calendly.com/d/cxk5-cpg-p72/madison-ai-discovery-call-with-kendal",
     description: "Kendal's discovery-call scheduling page, on /kendal",
