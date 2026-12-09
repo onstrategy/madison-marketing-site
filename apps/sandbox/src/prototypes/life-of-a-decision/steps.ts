@@ -27,37 +27,35 @@ export const S = {
   staffAsk: 15,
   /** Extended version only: the same record, as an elected official gets it. */
   officialAsk: 16,
-  /** The time, alone: 8:15 a.m. the next morning. */
-  clock815: 17,
   // 6 · The next morning
-  morning: 18,
+  morning: 17,
   // 7 · The review
-  review: 19,
-  signed: 20,
+  review: 18,
+  signed: 19,
   // 8 · One memory
-  seats: 21,
+  seats: 20,
   /** Every seat's work drops into one shared answer. */
-  unify: 22,
-  transparent: 23,
+  unify: 21,
+  transparent: 22,
   // 9 · The bar
-  bar: 24,
+  bar: 23,
   // 10 · You're not first
-  peers: 25,
-  /** The hours saved across every deployment. */
-  hours: 26,
-  /** The hours fall back, and what they mean to staff lands over them. */
-  weekends: 27,
+  peers: 24,
+  /** "Every Madison user gets 2 weeks of time back per year." */
+  timeBack: 25,
+  /** Everyday use cases float in around it. */
+  useCases: 26,
   // 11 · It isn't hard
-  easy: 28,
+  easy: 27,
   // 12 · Close
-  beats: 29,
-  memory: 30,
-  people: 31,
+  beats: 28,
+  memory: 29,
+  people: 30,
   /** The logo and closing lines on their own, left up as the talk ends. */
-  signOff: 32,
+  signOff: 31,
 } as const;
 
-export const TOTAL = 33;
+export const TOTAL = 32;
 
 /**
  * Steps that exist only in the extended version of the talk. The standard
