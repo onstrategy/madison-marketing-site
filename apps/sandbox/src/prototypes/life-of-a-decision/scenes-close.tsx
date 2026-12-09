@@ -129,6 +129,48 @@ export function Bar({ c }: { c: Clock }) {
 
 const PEER_COUNT = 80;
 const WASHOE = { col: 4, row: 9 };
+/** Grid steps the one-line "Co-founder · Washoe County" label spans. */
+const WASHOE_STEPS = 6;
+
+/**
+ * The organizations with people in the room. Each is pinned to a dot in the
+ * field (col/row) and named beside it; the dots underneath the name are
+ * left out (see `underRoomLabel`). Organizations only,
+ * never the individual attendees. Washoe County has its own "Co-founder"
+ * label above and is not listed here.
+ */
+const IN_THE_ROOM: { name: string; col: number; row: number }[] = [
+  // Right-hand column, one name every other row.
+  { name: "Santa Clara Valley Water District", col: 12, row: 0 },
+  { name: "Rancho California Water District", col: 12, row: 2 },
+  { name: "Town of Los Altos Hills", col: 12, row: 4 },
+  { name: "Contra Costa County", col: 12, row: 6 },
+  { name: "City of Milpitas", col: 12, row: 8 },
+  { name: "Las Virgenes MWD", col: 12, row: 10 },
+  // Short names sit in a second column beside the long ones.
+  { name: "City of Dublin", col: 19, row: 4 },
+  { name: "SOCWA", col: 19, row: 6 },
+  // Left-hand column, under the headline.
+  { name: "City of Sunnyvale", col: 1, row: 7 },
+  { name: "City of Newark", col: 1, row: 8 },
+  { name: "City of Ojai", col: 1, row: 10 },
+  { name: "Pitkin County", col: 1, row: 11 },
+];
+/** Rough rendered width of a name's label (26px semibold + padding), in px. */
+const labelWidth = (name: string) =>
+  [...name].reduce((w, ch) => w + (ch === ch.toUpperCase() && ch !== " " ? 17 : 12), 40);
+/** Clear space kept between a label and the dot on each side of it, in px. */
+const LABEL_MARGIN = 22;
+/**
+ * How many grid steps a label spans: from its own dot to the next dot that
+ * stays lit. The label is centered in that gap, so it sits evenly between the
+ * two dots; the dots in between are left out.
+ */
+const labelSteps = (name: string) => Math.ceil((labelWidth(name) + 2 * LABEL_MARGIN + 22) / 80);
+const roomAt = (col: number, row: number) =>
+  IN_THE_ROOM.findIndex((o) => o.col === col && o.row === row);
+const underRoomLabel = (col: number, row: number) =>
+  IN_THE_ROOM.some((o) => o.row === row && col > o.col && col < o.col + labelSteps(o.name));
 
 /** Stable pseudo-random value in 0..1 for a grid cell. */
 const scatter = (col: number, row: number) => {
@@ -142,16 +184,17 @@ const scatter = (col: number, row: number) => {
  * all of them light up in that order.
  */
 const FIELD = (() => {
-  const cells: { x: number; y: number; rank: number; washoe: boolean }[] = [];
+  const cells: { x: number; y: number; rank: number; washoe: boolean; room: number }[] = [];
   for (let row = 0; row < 12; row++) {
     for (let col = 0; col < 23; col++) {
       const washoe = col === WASHOE.col && row === WASHOE.row;
       // Leave a clear row under the text; the dots that sat there move into a
       // column just to the right of it instead.
       const underHeadline = col <= 9 && row <= 6;
-      const underLabel = row === WASHOE.row && col > WASHOE.col && col <= WASHOE.col + 4;
-      if (underHeadline || underLabel) continue;
+      const underLabel = row === WASHOE.row && col > WASHOE.col && col < WASHOE.col + WASHOE_STEPS;
+      if (underHeadline || underLabel || underRoomLabel(col, row)) continue;
       cells.push({
+        room: roomAt(col, row),
         x: 80 + col * 80,
         y: 100 + row * 80,
         rank: washoe ? -1 : scatter(col, row),
@@ -169,11 +212,11 @@ export function Peers({ c }: { c: Clock }) {
   const count = Math.floor(lerp(0, PEER_COUNT, ease(prog(0.8, 4.2, a))));
   return (
     <>
-      {FIELD.map(({ x, y, order, washoe }) => {
+      {FIELD.map(({ x, y, order, washoe, room }) => {
         // Every dot lights, in a scattered order, finishing as the count lands.
         const on = ep(0.8 + (order / FIELD.length) * 3.7, 0.5, a);
         const twinkle = 1 + 0.08 * Math.sin(c.g * 1.6 + order);
-        const size = washoe ? 34 : 22;
+        const size = washoe ? 34 : room >= 0 ? 28 : 22;
         return (
           <div
             key={`${x}-${y}`}
@@ -195,9 +238,9 @@ export function Peers({ c }: { c: Clock }) {
         );
       })}
 
-      <Abs x={112} y={58} style={{ opacity: ep(0.5, 0.6, a) }}>
+      <Abs x={104} y={24} style={{ opacity: ep(0.5, 0.6, a) }}>
         <Headline
-          size={300}
+          size={340}
           style={{
             fontVariantNumeric: count >= PEER_COUNT ? "lining-nums" : "lining-nums tabular-nums",
             lineHeight: 1,
@@ -206,33 +249,80 @@ export function Peers({ c }: { c: Clock }) {
           {count >= PEER_COUNT ? "80+" : count}
         </Headline>
       </Abs>
-      <Abs x={120} y={362} style={rise(ep(0.7, 0.7, a))}>
-        <Headline size={100}>governments</Headline>
+      <Abs x={120} y={336} style={rise(ep(0.7, 0.7, a))}>
+        <Headline size={110}>governments</Headline>
       </Abs>
       <Abs
         x={122}
-        y={490}
+        y={474}
         style={{ fontSize: 40, color: token("--text-secondary"), ...rise(ep(5.0, 0.7, a)) }}
       >
         have turned on their memory.
       </Abs>
 
-      {/* The first of them. */}
+      {/* Who is in the room. */}
+      {FIELD.filter((cell) => cell.room >= 0).map(({ x, y, room }) => (
+        <Abs
+          key={IN_THE_ROOM[room].name}
+          x={x}
+          y={y - 30}
+          w={labelSteps(IN_THE_ROOM[room].name) * 80}
+          h={60}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            ...rise(ep(1.8 + room * 0.2, 0.6, a), 10),
+          }}
+        >
+          <div
+            style={{
+              padding: "6px 18px",
+              borderRadius: 12,
+              background: token("--bg-surface"),
+              border: `2px solid ${token("--brand-accent", 0.6)}`,
+              fontSize: 26,
+              fontWeight: 600,
+              whiteSpace: "nowrap",
+            }}
+          >
+            {IN_THE_ROOM[room].name}
+          </div>
+        </Abs>
+      ))}
+
+      {/* The first of them: one line, centered between its dot and the next, like the rest. */}
       <Abs
-        x={80 + WASHOE.col * 80 + 34}
-        y={100 + WASHOE.row * 80 - 46}
+        x={80 + WASHOE.col * 80}
+        y={100 + WASHOE.row * 80 - 30}
+        w={WASHOE_STEPS * 80}
+        h={60}
         style={{
-          padding: "10px 22px",
-          borderRadius: 14,
-          background: token("--bg-surface"),
-          border: `2px solid ${token("--brand-accent")}`,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
           ...rise(ep(1.4, 0.6, a), 12),
         }}
       >
-        <div style={{ fontSize: 24, fontWeight: 600, letterSpacing: "0.04em", color: token("--brand-accent") }}>
-          Co-founder
+        <div
+          style={{
+            display: "flex",
+            alignItems: "baseline",
+            gap: 14,
+            padding: "6px 18px",
+            borderRadius: 12,
+            background: token("--bg-surface"),
+            border: `2px solid ${token("--brand-accent")}`,
+            fontSize: 26,
+            fontWeight: 600,
+            whiteSpace: "nowrap",
+          }}
+        >
+          <span style={{ fontSize: 20, letterSpacing: "0.04em", color: token("--brand-accent") }}>
+            Co-founder
+          </span>
+          <span>Washoe County</span>
         </div>
-        <div style={{ fontSize: 32, fontWeight: 600, whiteSpace: "nowrap" }}>Washoe County</div>
       </Abs>
     </>
   );
@@ -240,19 +330,121 @@ export function Peers({ c }: { c: Clock }) {
 
 // ── Hours saved ─────────────────────────────────────────────────────────────
 
-/** Total staff hours saved across every Madison deployment. */
-const HOURS_SAVED = 1_000_000;
+/**
+ * Real-sounding asks staff bring to Madison, drawn from the quarterly
+ * analytics reports: specific topics and terms, each a request for something
+ * to be made, but no vendor, person or project names. They slide right to left
+ * in rows above and below the headline.
+ */
+const PROMPT_ROWS: readonly (readonly string[])[] = [
+  [
+    "Draft a council memo on the Pave Now schedule",
+    "Summarize this 40-page staff report",
+    "Write a proclamation for Fire Prevention Week",
+    "Redact SSNs from this PIA response",
+  ],
+  [
+    "Compare the last three sewer rehab bids",
+    "Draft a staff report for a CUP request",
+    "Rewrite this apology letter, shorter",
+    "Build a timeline of the ADU ordinance changes",
+  ],
+  [
+    "Prepare talking points on the 9/80 schedule",
+    "Summarize the MOU holiday pay language",
+    "Draft a reply to this records request",
+    "Turn these minutes into an agenda summary",
+  ],
+  [
+    "Write a one-page brief on HAWK signal warrants",
+    "List the open-meeting-law risks in this agenda",
+    "Draft an RFP scope for a drainage study",
+    "Create a checklist for a well destruction permit",
+  ],
+  [
+    "Summarize the CDBG rules for a sidewalk project",
+    "Draft a lease amendment cover memo",
+    "Translate this public notice into Spanish",
+    "Write bios for the new commissioners",
+  ],
+  [
+    "Draft a sole-source justification form",
+    "Summarize the night-drill lesson plan",
+    "Compare setbacks for accessory structures in RMX",
+    "Write an email announcing the new leave policy",
+  ],
+  [
+    "Prepare a fact sheet on license-plate reader data",
+    "Draft the Mills Act contract summary",
+    "Compare bereavement and catastrophic leave",
+    "Write a press release for the council vote",
+  ],
+  [
+    "Summarize this tentative map's conditions",
+    "Draft a budget adjustment memo",
+    "Create a one-pager on water rights for this parcel",
+    "Rewrite this notice in plain language",
+  ],
+  [
+    "Draft talking points for the board hearing",
+    "Turn this 60-page report into five bullets",
+    "Write alt text for this chart",
+    "Prepare a CMAR change order summary",
+  ],
+  [
+    "Draft a vacation buyout approval memo",
+    "Summarize the insurance requirements in this RFP",
+    "Write a retention schedule for body-cam video",
+    "Prepare a staff report for a historic demolition appeal",
+  ],
+];
+const PROMPT_ROW_Y = [60, 126, 192, 258, 324, 756, 822, 888, 954, 1020];
+/** Seconds for a row to travel one full set of prompts; rows differ a little. */
+const rowSeconds = (i: number) => 70 + (i % 4) * 9;
 
 export function Hours({ c }: { c: Clock }) {
-  const a = c.at(S.hours);
-  const b = c.at(S.weekends);
-  const shown = Math.round(lerp(0, HOURS_SAVED, ease(prog(0.3, 1.3, a))));
-  // On the next click the number sinks into the background and fades away
-  // while the message comes up over it. Nothing is left behind the words: a
-  // faint number there reads as a smudge.
-  const back = prog(0, 1.6, b);
+  const a = c.at(S.timeBack);
+  const b = c.at(S.useCases);
   return (
     <>
+      <style>{"@keyframes prompt-row { to { transform: translateX(-50%); } }"}</style>
+      {PROMPT_ROWS.map((row, i) => (
+        <Abs
+          key={PROMPT_ROW_Y[i]}
+          x={0}
+          y={PROMPT_ROW_Y[i] - 30}
+          w={W}
+          h={60}
+          style={{
+            overflow: "hidden",
+            opacity: ep(0.1 + i * 0.12, 0.8, b),
+            // Soft edges, so prompts fade in and out instead of being cut off.
+            maskImage: "linear-gradient(to right, transparent, black 7%, black 93%, transparent)",
+          }}
+        >
+          {/* The set is shown twice so the row loops without a seam. */}
+          <div
+            style={{
+              display: "flex",
+              width: "max-content",
+              gap: 90,
+              paddingRight: 90,
+              fontSize: 30,
+              fontWeight: 500,
+              whiteSpace: "nowrap",
+              lineHeight: "60px",
+              color: token("--text-secondary"),
+              animation: `prompt-row ${rowSeconds(i)}s linear infinite`,
+              animationDelay: `-${(i * 23) % rowSeconds(i)}s`,
+            }}
+          >
+            {[...row, ...row].map((text, k) => (
+              <span key={`${text}-${k}`}>{text}</span>
+            ))}
+          </div>
+        </Abs>
+      ))}
+
       <Abs
         x={0}
         y={0}
@@ -260,39 +452,15 @@ export function Hours({ c }: { c: Clock }) {
         h={H}
         style={{
           display: "flex",
-          flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          opacity: 1 - easeOut(back),
-          transform: `scale(${lerp(1, 0.7, easeOut(back))})`,
-          filter: back > 0 ? `blur(${10 * back}px)` : undefined,
+          ...rise(ep(0.2, 0.9, a), 24),
         }}
       >
-        <div style={{ opacity: ep(0.1, 0.4, a) }}>
-          <Headline
-            size={260}
-            style={{ lineHeight: 1, fontVariantNumeric: "lining-nums tabular-nums", textAlign: "center" }}
-          >
-            {shown.toLocaleString("en-US")}
-          </Headline>
-        </div>
-        <div style={{ marginTop: 36, ...rise(ep(0.6, 0.6, a), 18) }}>
-          <Headline size={64} style={{ color: token("--text-secondary") }}>
-            hours saved across our deployments.
-          </Headline>
-        </div>
-      </Abs>
-      <Abs
-        x={0}
-        y={0}
-        w={W}
-        h={H}
-        style={{ display: "flex", alignItems: "center", justifyContent: "center", ...rise(ep(0.45, 0.9, b), 30) }}
-      >
-        <Headline size={128} style={{ textAlign: "center" }}>
-          Dozens of weekends
+        <Headline size={100} style={{ textAlign: "center" }}>
+          Every Madison user gets <span style={{ color: token("--brand-accent") }}>2 weeks</span>
           <br />
-          given back to staff.
+          of time back per year.
         </Headline>
       </Abs>
     </>

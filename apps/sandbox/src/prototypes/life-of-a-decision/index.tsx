@@ -107,7 +107,7 @@ export function LifeOfADecisionDeck({ extended = false }: { extended?: boolean }
   useControls({ next, back, go });
 
   // Navy for the night at the dais, paper for the next morning.
-  const morning = c.step >= S.clock815 && c.step <= S.transparent;
+  const morning = c.step >= S.morning && c.step <= S.transparent;
 
   return (
     <div
@@ -150,9 +150,6 @@ export function LifeOfADecisionDeck({ extended = false }: { extended?: boolean }
         <Layer theme="dark" opacity={fade(c, S.decision, S.officialAsk)}>
           <SlowMotion c={c} extended={extended} />
         </Layer>
-        <Layer theme="light" opacity={fade(c, S.clock815, S.clock815)}>
-          <TimeCard c={c} step={S.clock815} time="8:15 a.m." />
-        </Layer>
         {/* One conversation across the morning: it scrolls rather than cuts. */}
         <Layer theme="light" opacity={fade(c, S.morning, S.signed)}>
           <PortalChat c={c} />
@@ -169,7 +166,7 @@ export function LifeOfADecisionDeck({ extended = false }: { extended?: boolean }
         <Layer theme="dark" opacity={fade(c, S.peers, S.peers)}>
           <Peers c={c} />
         </Layer>
-        <Layer theme="dark" opacity={fade(c, S.hours, S.weekends)}>
+        <Layer theme="dark" opacity={fade(c, S.timeBack, S.useCases)}>
           <Hours c={c} />
         </Layer>
         <Layer theme="dark" opacity={fade(c, S.easy, S.easy)}>

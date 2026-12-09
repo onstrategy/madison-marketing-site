@@ -1000,9 +1000,11 @@ const STOPS = [
   { x: 1340, when: "2021", what: "Contract awarded" },
   { x: 1700, when: "Permit 21-0442", what: "Open · final inspection" },
 ];
-const LINE_Y = 736;
+const LINE_Y = 716;
 /** The frame drawn around all five stops on "Every promise." */
-const FRAME = { x: 64, y: 694, w: 1830, h: 320 };
+const FRAME = { x: 64, y: 674, w: 1830, h: 356 };
+/** Top of the stop cards, just under the timeline. */
+const CARD_TOP = LINE_Y + 42;
 /** Where the resident's question returns, above the frame it connects to. */
 const QUOTE_Y = 520;
 
@@ -1029,10 +1031,13 @@ function stopOrder(council: boolean, pm: boolean): StopKey[] {
 /** Where each stop sits, and how wide its card is, for a given set of stops. */
 function stopLayout(keys: StopKey[]) {
   const n = keys.length;
-  const [x0, x1] = n <= 5 ? [260, 1700] : [200, 1760];
+  // Cards share the width inside the frame (30px in from each side) with 24px
+  // between them, so the first and last never poke out of it.
+  const width = Math.min(330, Math.floor((FRAME.w - 60 - 24 * (n - 1)) / n));
+  const [x0, x1] = n <= 5 ? [260, 1700] : [FRAME.x + 30 + width / 2, FRAME.x + FRAME.w - 30 - width / 2];
   const gap = (x1 - x0) / (n - 1);
   const xs = new Map<StopKey, number>(keys.map((k, i) => [k, x0 + i * gap]));
-  return { xs, width: Math.min(330, gap - 28), font: n <= 5 ? 30 : 24, height: n <= 5 ? 214 : 230 };
+  return { xs, width, font: n <= 5 ? 30 : 24, height: n <= 5 ? 232 : 244 };
 }
 
 /** What each seat gets from the same record, in the extended version. */
@@ -1140,7 +1145,7 @@ export function SlowMotion({ c, extended = false }: { c: Clock; extended?: boole
             <InfoCard
               kicker={when}
               lit={lit}
-              style={{ left: x - cardW / 2, top: 778, width: cardW, height: cardH, ...rise(p) }}
+              style={{ left: x - cardW / 2, top: CARD_TOP, width: cardW, height: cardH, ...rise(p) }}
             >
               <div style={{ fontSize: cardFont }}>{what}</div>
               {i === 4 ? (
@@ -1197,7 +1202,7 @@ export function SlowMotion({ c, extended = false }: { c: Clock; extended?: boole
               kicker={<span style={{ color: token(PEOPLE) }}>{when}</span>}
               style={{
                 left: x - cardW / 2,
-                top: 778,
+                top: CARD_TOP,
                 width: cardW,
                 height: cardH,
                 borderColor: token(PEOPLE),
