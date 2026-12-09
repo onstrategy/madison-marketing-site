@@ -177,6 +177,13 @@
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 
+# Newsletter email images: public so mail apps can load them, but kept out of
+# search engines.
+[[headers]]
+  for = "/email-r7m2xq/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
 # Client-story PDF download links: reachable by link, kept out of search engines.
 [[headers]]
   for = "/story-downloads/*"
