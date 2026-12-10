@@ -43,3 +43,4 @@ Added after the capture (not from the live site):
 - `six-ways-card.jpg` — supplied directly (cover for AI In Action 025), kept as JPEG
 - `threefold-logo.svg` — supplied directly ("logo-light.svg"), Threefold logo (white, for the dark callout box) on the 027 recap
 - `ai-powering-services-threefold-card.avif` — supplied directly (cover for AI In Action 027), converted to AVIF
+- `onboarding-electeds-card.jpg` — supplied directly (cover for AI In Action 029), kept as JPEG

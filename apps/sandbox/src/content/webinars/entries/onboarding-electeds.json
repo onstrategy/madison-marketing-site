@@ -1,0 +1,194 @@
+{
+  "id": "onboarding-electeds",
+  "path": "/onboarding-electeds/",
+  "order": 0,
+  "sourceUrl": "https://www.madisonai.com/onboarding_electeds",
+  "metadata": {
+    "title": "Put Your Institutional Knowledge in Your Electeds’ Hands",
+    "description": "Washoe County’s David Solaro on giving commissioners access to Madison AI, plus how to set up access, alerts, and the Public Meetings Workspace for your electeds.",
+    "seoTitle": "Put Your Institutional Knowledge in Your Electeds’ Hands"
+  },
+  "card": {
+    "title": "Put Your Institutional Knowledge in Your Electeds’ Hands",
+    "imageAsset": "onboarding-electeds-card.jpg",
+    "imageAlt": "Put Your Institutional Knowledge in Your Electeds’ Hands"
+  },
+  "sections": [
+    {
+      "type": "webinar-hero",
+      "props": {
+        "category": "AI In Action Webinar",
+        "title": "Put Your Institutional Knowledge in Your Electeds’ Hands",
+        "subtitle": "New commissioners and council members arrive with years of history to catch up on and a full agenda already waiting. How do you get them up to speed on your own record, fast?"
+      }
+    },
+    {
+      "type": "article-copy",
+      "props": {
+        "paragraphs": [
+          "David Solaro, Assistant County Manager at Washoe County, has given his Board of County Commissioners access to Madison AI for the past couple of years. With two new commissioners starting in January, he shared what worked, what gave his leadership team pause, and the one conversation every onboarding needs.",
+          "Erica Olsen and Kamryn Onorato then showed how to set up Madison AI for your electeds, from access and alerts to the upgraded Public Meetings Workspace."
+        ],
+        "callout": {
+          "title": "Onboarding is a team effort. Forward this to whoever briefs your electeds."
+        }
+      }
+    },
+    {
+      "type": "webinar-segment",
+      "props": {
+        "anchor": "tip1",
+        "heading": "Lessons From Washoe County on Bringing Electeds Into Madison AI",
+        "paragraphs": [
+          "David Solaro has watched elected officials come and go over 25 years at Washoe County. He has given his commissioners access to Madison AI for the past couple of years, and adoption has been uneven. With two new commissioners arriving in January, he shared how Washoe handled the access question and why the onboarding conversation matters as much as the login."
+        ],
+        "subsections": [
+          {
+            "icon": "user-check",
+            "heading": "Start With the Commissioners Who Want It",
+            "paragraphs": [
+              "Washoe County holds 10+ years of board history in Madison AI. All five commissioners have access. Two use it often to research past decisions before meetings. Others are reluctant, in part because of public chatter about AI. David also made the case for a closed model. Search a shared name like Humboldt County in a general tool and you get results from at least three states. Your own records remove that confusion."
+            ]
+          },
+          {
+            "icon": "book-open",
+            "heading": "The Data Is Already Public. Give Them the Same Tool.",
+            "paragraphs": [
+              "Washoe gave commissioners the same tool staff use, paired with a clear conversation about role. The real risk is drifting from policy into operations. A shared fact base also keeps a partial ChatGPT answer from reaching the dais."
+            ]
+          },
+          {
+            "icon": "timer-off",
+            "heading": "Take the Wait Loop Out",
+            "paragraphs": [
+              "Commissioners used to send questions to the manager or a department head, then wait. Now they look up the history or review the next agenda themselves, in real time. That frees staff too. Madison also eased a long-running ask for earlier agenda posting. Summarized briefings give commissioners more prep time without reshuffling deadlines. Residents may care about one item. Commissioners research every item before they vote."
+            ]
+          },
+          {
+            "icon": "messages-square",
+            "heading": "Sit Down and Show Them",
+            "paragraphs": [
+              "Have the conversation. Explain what the tool is built for, how it helps, and what to watch for. Madison AI can still get things wrong, such as pulling in a staff report where the official record should lead. Madison cites every answer, so electeds can check the source. Don’t hand over a login and walk away. Sit down and run through real examples. Seeing it work builds confidence."
+            ]
+          },
+          {
+            "icon": "wrench",
+            "heading": "Don’t Be Afraid of the Tools",
+            "paragraphs": [
+              "David closed with a charge to leaders. Don’t be afraid of putting these tools in your electeds’ hands. It’s your job to show them how the tools work and what they’ll gain."
+            ]
+          }
+        ],
+        "quotes": [
+          {
+            "quote": "\"I think really it comes down to not be afraid of the tools that you’ve got with your elected officials. Help them be very successful in what they’re trying to accomplish.\"",
+            "attribution": "David Solaro, Assistant County Manager, Washoe County",
+            "portrait": {
+              "asset": "dave-solaro-assistant-county-manager-ea2a694f.avif",
+              "alt": "David Solaro, Assistant County Manager, Washoe County"
+            }
+          }
+        ],
+        "videos": [
+          {
+            "title": "029_AI In Action: Lessons From Washoe County on Bringing Electeds Into Madison AI",
+            "label": "Watch: Interview",
+            "wistiaId": "j0hg8ewt5n",
+            "startSeconds": 765
+          },
+          {
+            "title": "029_AI In Action: David’s Closing Advice",
+            "label": "Watch: Closing advice",
+            "wistiaId": "j0hg8ewt5n",
+            "startSeconds": 3021
+          }
+        ]
+      }
+    },
+    {
+      "type": "webinar-segment",
+      "props": {
+        "anchor": "tip2",
+        "heading": "How to Onboard Your Electeds to Madison AI",
+        "paragraphs": [
+          "Your electeds can use Madison AI two ways: the core app your staff already uses and the Public Meetings Workspace, built around the agenda cycle. Erica Olsen and Kamryn Onorato covered setup, trust talking points, and a live tour."
+        ],
+        "subsections": [
+          {
+            "icon": "shield-check",
+            "heading": "Set Up Access and Explain Why They Can Trust It",
+            "paragraphs": [
+              "Add electeds to the core Madison AI app like any staff member. Ask your Madison lead to turn on the Public Meetings Workspace, create an elected officials user group, and set up alerts. Madison answers only from your records, cites every response, and won’t tell anyone how to vote."
+            ]
+          },
+          {
+            "icon": "sliders-horizontal",
+            "heading": "Set Access to Match Your Comfort Level",
+            "paragraphs": [
+              "Decide what electeds should see before you invite them. Start with the countywide/citywide knowledge base. For new officials, consider turning off the anticipated questions agent until they have a voting record."
+            ]
+          },
+          {
+            "icon": "clipboard-list",
+            "heading": "Before the Meeting: A Brief for Every Agenda Item",
+            "paragraphs": [
+              "When your agenda packet drops, Madison pulls every attachment and related record. Within 12 hours, it builds a pre-meeting summary plus a brief for each agenda item. Send electeds the summary first. It highlights the items that matter most. Each item brief frames the decision, traces voting history, and flags points likely to come up. Madison summarizes your existing record and adds nothing to your knowledge base."
+            ]
+          },
+          {
+            "icon": "list-checks",
+            "heading": "After the Meeting: Recaps, Follow-Ups, and Constituent Responses",
+            "paragraphs": [
+              "After the meeting, Madison turns the transcript into a vote summary, a public comment summary, and an internal recap of decisions and next steps. Ask AI on every page lets you check whether follow-up actions address what the public raised. Electeds can draft responses to constituents. Every page shows its source, and official minutes replace transcript content once they exist. You choose which pages electeds see."
+            ]
+          }
+        ],
+        "quotes": [
+          {
+            "quote": "\"Madison AI application is your institutional knowledge on demand.\"",
+            "attribution": "Erica Olsen, CEO, Madison AI",
+            "portrait": {
+              "asset": "erica-olsen-ceo-madison-ai-220d8018.png",
+              "alt": "Erica Olsen, CEO, Madison AI"
+            }
+          }
+        ],
+        "videos": [
+          {
+            "title": "029_AI In Action: Tools for Elected Officials: Setup and Trust",
+            "label": "Watch: Access setup",
+            "wistiaId": "j0hg8ewt5n",
+            "startSeconds": 335
+          },
+          {
+            "title": "029_AI In Action: Inside the Public Meetings Workspace (Electeds)",
+            "label": "Watch: Workspace tour",
+            "wistiaId": "j0hg8ewt5n",
+            "startSeconds": 1324
+          }
+        ]
+      }
+    },
+    {
+      "type": "webinar-full-session",
+      "props": {
+        "anchor": "full",
+        "heading": "Put Your Institutional Knowledge in Your Electeds’ Hands",
+        "videoTitle": "029_AI In Action: Onboard Newly Elected Officials with Madison AI",
+        "wistiaId": "j0hg8ewt5n"
+      }
+    },
+    {
+      "type": "client-logos",
+      "props": {}
+    },
+    {
+      "type": "news-cta",
+      "props": {
+        "title": "Book a demo today",
+        "description": "Fill in the form and our team will get back to you within one business day.",
+        "primaryCta": "Book a demo"
+      }
+    }
+  ]
+}

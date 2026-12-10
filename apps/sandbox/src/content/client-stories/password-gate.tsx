@@ -8,7 +8,7 @@ import { Lock } from "lucide-react";
 import { Button } from "@madison/ui/button";
 import { Input } from "@madison/ui/input";
 import { Label } from "@madison/ui/label";
-import { Footer, Nav } from "../../prototypes/landing/sections";
+import { Footer, Nav, type ActiveNavItem } from "../../prototypes/landing/sections";
 
 // A light password gate for pages shared by direct link. It keeps casual
 // visitors out and keeps the story off the public HTML, but it runs in the
@@ -48,15 +48,28 @@ function subscribeToStorage(onChange: () => void): () => void {
   return () => window.removeEventListener("storage", onChange);
 }
 
+interface PasswordGateProps {
+  /** Identifies the page: it salts the hash and keys the remembered unlock. */
+  storyId: string;
+  /** SHA-256 (hex) of `<storyId>:<password>`. */
+  passwordHash: string;
+  /** What the visitor is unlocking, e.g. "this client story". */
+  pageName?: string;
+  /** Text on the unlock button. */
+  submitLabel?: string;
+  /** Which top-nav item shows as current behind the gate; null for none. */
+  activeNavItem?: ActiveNavItem | null;
+  children: ReactNode;
+}
+
 export function PasswordGate({
   storyId,
   passwordHash,
+  pageName = "this client story",
+  submitLabel = "View client story",
+  activeNavItem = "client-stories",
   children,
-}: {
-  storyId: string;
-  passwordHash: string;
-  children: ReactNode;
-}) {
+}: PasswordGateProps) {
   // The server snapshot is always "locked", so the prerendered HTML never
   // contains the story; a returning visitor is unlocked right after hydration.
   const rememberedUnlocked = useSyncExternalStore(
@@ -84,7 +97,7 @@ export function PasswordGate({
 
   return (
     <div className="min-h-screen bg-app text-primary">
-      <Nav sectionAware activeNavItem="client-stories" />
+      <Nav sectionAware activeNavItem={activeNavItem ?? undefined} />
       <main className="border-b border-default bg-surface px-gutter py-21 sm:py-30">
         <div className="mx-auto max-w-md rounded-2xl border border-default bg-panel p-8">
           <span className="flex size-9 items-center justify-center rounded-full bg-info text-info-fg">
@@ -94,7 +107,7 @@ export function PasswordGate({
             This page is private
           </h1>
           <p className="mt-3 text-pretty text-sm text-secondary">
-            Enter the password you were given to view this client story.
+            Enter the password you were given to view {pageName}.
           </p>
           <form className="mt-6" onSubmit={handleSubmit}>
             <Label htmlFor="private-page-password" className="mb-1.5 block">
@@ -123,7 +136,7 @@ export function PasswordGate({
               </p>
             ) : null}
             <Button type="submit" size="lg" className="mt-6 w-full">
-              View client story
+              {submitLabel}
             </Button>
           </form>
         </div>

@@ -84,16 +84,6 @@ export function Hero() {
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-gutter pb-15 pt-27 sm:pb-22 sm:pt-38 lg:grid-cols-2 lg:gap-8 lg:px-0 lg:pb-38 lg:pt-54">
         {/* Left — the message */}
         <div>
-          <Reveal>
-            <a
-              href="/peer-share-invite/"
-              className="inline-flex items-center gap-2.5 rounded-full border border-default bg-surface px-3.5 py-1.5 text-sm text-secondary shadow-xs transition-colors hover:border-active"
-            >
-              <span className="size-1.5 rounded-full bg-info" />
-              Join our AI in Action Webinar
-              <span className="font-medium text-brand-accent">Register →</span>
-            </a>
-          </Reveal>
           <Reveal delay={60}>
             <h1 className="mt-7 max-w-xl text-balance font-serif text-4xl font-medium tracking-tight text-primary md:text-5xl">
               Dedicated AI for{" "}

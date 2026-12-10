@@ -11,6 +11,7 @@ import { parseProps as parseArticleCopyProps } from "../content/sections/article
 import { sectionRegistry } from "../content/sections/registry";
 
 const EXPECTED_ARTICLE_PATHS = [
+  "/madison-ai-secures-new-funding/",
   "/cost-of-generic-ai-in-local-government/",
   "/proof-ai-works-in-the-public-sector/",
   "/peter-pirnejad/",

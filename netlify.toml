@@ -127,11 +127,23 @@
   to = "/story-downloads/playbook.pdf"
   status = 200
 
-# The webinar's original underscore link (from the content brief) lands on the
-# hyphenated page; the page's own path must be lowercase-with-hyphens.
+# Webinars' original underscore links (from the content briefs) land on the
+# hyphenated pages; a page's own path must be lowercase-with-hyphens.
 [[redirects]]
   from = "/ai_powering_services_threefold"
   to = "/ai-powering-services-threefold/"
+  status = 301
+
+[[redirects]]
+  from = "/onboarding_electeds"
+  to = "/onboarding-electeds/"
+  status = 301
+
+# A retired personal booking page; links to it already out there reach the
+# general demo page.
+[[redirects]]
+  from = "/connor"
+  to = "/demo/"
   status = 301
 
 # React Router emits a generic SPA fallback as well as one real index.html per
@@ -162,6 +174,13 @@
 # kept out of search engines (including image search).
 [[headers]]
   for = "/sig-bumceoquwx/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+# Newsletter email images: public so mail apps can load them, but kept out of
+# search engines.
+[[headers]]
+  for = "/email-r7m2xq/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 

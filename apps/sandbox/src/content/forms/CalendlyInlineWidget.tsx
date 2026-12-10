@@ -52,7 +52,7 @@ export interface CalendlyInlineWidgetProps {
  * script-auto-scan approach Calendly's copy-paste snippet uses: the
  * auto-scan only picks up widgets present in the DOM at the moment the
  * script itself finishes loading, which breaks for a widget that mounts
- * later (client-side navigation between pages, e.g. /heyden → /connor,
+ * later (client-side navigation between pages, e.g. /heyden → /kendal,
  * doesn't reload the script) — `initInlineWidget` works regardless of when
  * it's called.
  */

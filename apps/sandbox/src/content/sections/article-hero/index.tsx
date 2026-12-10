@@ -8,6 +8,7 @@ const ArticleHeroInputSchema = z
   .object({
     category: NonEmptyStringSchema,
     title: NonEmptyStringSchema,
+    subtitle: NonEmptyStringSchema.optional(),
     image: z
       .object({
         asset: NonEmptyStringSchema,
@@ -36,6 +37,7 @@ export function parseProps(input: unknown): ArticleHeroProps {
 export default function ArticleHeroSection({
   category,
   title,
+  subtitle,
   image,
 }: ArticleHeroProps) {
   if (image) {
@@ -70,6 +72,11 @@ export default function ArticleHeroSection({
           <h1 className="text-balance font-serif text-3xl sm:text-4xl font-medium tracking-tight text-primary">
             {title}
           </h1>
+          {subtitle ? (
+            <h2 className="mx-auto mt-6 max-w-3xl text-balance font-sans text-lg font-normal leading-relaxed text-secondary">
+              {subtitle}
+            </h2>
+          ) : null}
         </Reveal>
       </div>
     </section>
