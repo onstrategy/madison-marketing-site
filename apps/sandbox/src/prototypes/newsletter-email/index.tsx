@@ -2,34 +2,15 @@ import { useEffect, useRef, useState } from "react";
 import { Check, Copy, Download, Monitor, Smartphone } from "lucide-react";
 import { Button } from "@madison/ui/button";
 import { cn } from "@madison/ui/utils";
-import emailHtml from "./email.html?raw";
+import { AI_IN_ACTION_RECAP } from "../../content/newsletter/example";
+import { renderNewsletter, toPreview } from "../../content/newsletter/template";
 
 // A design proposal for the AI In Action recap newsletter, sent from HubSpot.
-// email.html is the real thing: a self-contained HTML email with HubSpot's
-// required footer tokens, ready to paste into a coded email template. This page
-// only previews it and hands it over.
+// The email comes from the shared newsletter template (the same one the
+// newsletter builder uses), filled with the recap's exact copy. This page only
+// previews it and hands it over.
 
-/** Where the email's images live once the site is published. */
-const IMAGE_ORIGIN = "https://madisonai.com/email-r7m2xq/";
-
-/** HubSpot fills these in when it sends; the preview shows what readers see. */
-const PREVIEW_TOKENS: Record<string, string> = {
-  "{{ site_settings.company_name }}": "OnStrategy + Madison AI",
-  "{{ site_settings.company_street_address_1 }}": "527 Lander Street",
-  "{{ site_settings.company_city }}": "Reno",
-  "{{ site_settings.company_state }}": "NV",
-  "{{ unsubscribe_link }}": "#unsubscribe",
-};
-
-function previewHtml(): string {
-  let html = emailHtml;
-  for (const [token, value] of Object.entries(PREVIEW_TOKENS)) {
-    html = html.split(token).join(value);
-  }
-  // Load the images from this site, so the preview works before the images are
-  // published and on every deploy preview.
-  return html.split(IMAGE_ORIGIN).join(`${window.location.origin}/email-r7m2xq/`);
-}
+const emailHtml = renderNewsletter(AI_IN_ACTION_RECAP);
 
 type Width = "desktop" | "phone";
 type CopyState = "idle" | "copied" | "failed";
@@ -47,7 +28,7 @@ export default function NewsletterEmailPrototype() {
   const frame = useRef<HTMLIFrameElement | null>(null);
 
   // The preview needs the page's own address, which only exists in the browser.
-  useEffect(() => setSrcDoc(previewHtml()), []);
+  useEffect(() => setSrcDoc(toPreview(emailHtml, window.location.origin)), []);
 
   useEffect(() => {
     if (copy === "idle") return;
