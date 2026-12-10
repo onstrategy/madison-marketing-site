@@ -20,6 +20,7 @@ import {
 import { Badge } from "@madison/ui/badge";
 import { Button } from "@madison/ui/button";
 import { cn } from "@madison/ui/utils";
+import { PasswordGate } from "../../content/client-stories/password-gate";
 import { AI_IN_ACTION_RECAP, BLANK_NEWSLETTER } from "../../content/newsletter/example";
 import {
   NewsletterSchema,
@@ -47,6 +48,13 @@ import {
 // ============================================================================
 
 const DRAFT_KEY = "madison-newsletter-builder:draft";
+
+// The builder is an internal tool, so it sits behind the team password. Only a
+// salted hash lives here; see password-gate.tsx for what the gate does and
+// doesn't protect. To change the password, replace this with the SHA-256 (hex)
+// of "newsletter-builder:<new password>".
+const GATE_ID = "newsletter-builder";
+const PASSWORD_HASH = "a84fba552a97fb31c0fb1eb45962d64a78c3adcd51c82bec90fbc3a3ca6358b3";
 
 type Width = "desktop" | "phone";
 type CopyState = "idle" | "copied" | "failed";
@@ -148,6 +156,20 @@ function StartOver({ onPick }: { onPick: (content: NewsletterContent) => void })
 }
 
 export default function NewsletterBuilderPrototype() {
+  return (
+    <PasswordGate
+      storyId={GATE_ID}
+      passwordHash={PASSWORD_HASH}
+      pageName="the newsletter builder"
+      submitLabel="Open the builder"
+      activeNavItem={null}
+    >
+      <NewsletterBuilder />
+    </PasswordGate>
+  );
+}
+
+function NewsletterBuilder() {
   const [content, setContent] = useState<NewsletterContent>(() => structuredClone(AI_IN_ACTION_RECAP));
   const [ready, setReady] = useState(false);
   const [width, setWidth] = useState<Width>("desktop");
