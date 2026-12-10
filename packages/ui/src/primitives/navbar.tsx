@@ -82,7 +82,12 @@ function Navbar({
   // scroll position and the document under the bar) — never props mirrored
   // into state. `overDarkHero` is applied during render, in `themeScope`.
   const [scrolled, setScrolled] = React.useState(false);
-  const [sectionIsDark, setSectionIsDark] = React.useState(false);
+  // `null` until the first measurement. The prerendered HTML is always in that
+  // state, so it can't guess light or dark; it marks itself pending instead and
+  // theme.css resolves the bar dark straight away when the page opens on a dark
+  // section (see the `.dark` block in scripts/generate-theme.ts). Otherwise the
+  // bar would show light-page colours over a dark hero until hydration.
+  const [sectionIsDark, setSectionIsDark] = React.useState<boolean | null>(null);
   // The mobile menu's own open/closed state — see NavbarMobileContext above.
   const [mobileOpen, setMobileOpen] = React.useState(false);
 
@@ -156,10 +161,13 @@ function Navbar({
   // Resolved during render rather than stored: when `sectionAware`, the bar
   // follows the measured section; otherwise `overDarkHero` scopes the still-
   // transparent bar dark until it goes solid on scroll.
+  const sectionTonePending = sectionAware && sectionIsDark === null;
   const themeScope = sectionAware
-    ? sectionIsDark
-      ? "dark"
-      : "light"
+    ? sectionIsDark === null
+      ? undefined
+      : sectionIsDark
+        ? "dark"
+        : "light"
     : overDarkHero && !scrolled
       ? "dark"
       : undefined;
@@ -175,6 +183,7 @@ function Navbar({
           themeScope,
           className,
         )}
+        data-section-tone={sectionTonePending ? "pending" : undefined}
         {...props}
       >
         <nav

@@ -4,14 +4,29 @@
     {
       "name": "dev",
       "runtimeExecutable": "bun",
-      "runtimeArgs": ["run", "dev"],
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
       "port": 5173
     },
     {
       "name": "dev:site",
       "runtimeExecutable": "bun",
-      "runtimeArgs": ["run", "dev:site"],
+      "runtimeArgs": [
+        "run",
+        "dev:site"
+      ],
       "port": 5174
+    },
+    {
+      "name": "site:built",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "bunx turbo run build --filter=@madison/site && cd apps/site && bunx vite preview --outDir dist/client --port 5175 --strictPort"
+      ],
+      "port": 5175
     }
   ]
 }
