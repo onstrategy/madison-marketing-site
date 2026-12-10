@@ -58,9 +58,15 @@ function generateCSS() {
     css += `  ${t.name}: ${t.value};\n`;
   }
 
+  // The second selector covers a section-aware Navbar before its first
+  // measurement (prerendered HTML, before hydration): when the page opens on a
+  // `.dark` section (directly in <main>, or inside one wrapper), the bar takes the dark tokens from the very first paint
+  // instead of showing light-page colours over a dark hero. See `sectionIsDark`
+  // in src/primitives/navbar.tsx.
   css += `}
 
-.dark {
+.dark,
+[data-section-tone="pending"]:has(~ main > .dark:first-child, ~ main > :first-child > .dark:first-child) {
 `;
   for (const cat of categories) {
     for (const t of TOKENS[cat]) {
