@@ -73,6 +73,8 @@ const START_SHOWN =
   document.documentElement.hasAttribute("data-prerendered");
 const SEO_AUDIT = import.meta.env.VITE_SEO_AUDIT === "true";
 
+type RevealStyle = CSSProperties & Record<"--reveal-delay", string>;
+
 /**
  * Fade + rise a block into view on scroll (IntersectionObserver). Purposeful, not
  * decorative: a small 12px offset, once. Reduced-motion users get it shown instantly.
@@ -112,10 +114,18 @@ export function Reveal({ children, className, delay = 0 }: RevealProps) {
     return () => observer.disconnect();
   }, [reduced]);
 
+  const style: RevealStyle = {
+    "--reveal-delay": `${delay}ms`,
+    transitionDelay: shown && delay ? `${delay}ms` : undefined,
+  };
+
   return (
     <div
       ref={ref}
-      style={{ transitionDelay: shown && delay ? `${delay}ms` : undefined }}
+      // `data-reveal` + `--reveal-delay` let the page-arrival animation in
+      // index.css stagger the opening content the same way.
+      data-reveal=""
+      style={style}
       className={cn(
         "transition-all duration-[var(--duration-slow)] ease-[var(--ease-standard)] motion-reduce:transition-none",
         shown ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3",

@@ -5,7 +5,14 @@
 @import "../../../packages/ui/dist/theme.css" layer(design-system);
 @import "../../../packages/ui/dist/tailwind-tokens.css";
 
-@custom-variant dark (&:is(.dark *));
+/*
+ * `dark:` also applies inside a section-aware Nav that hasn't measured yet and
+ * sits over a page opening on a dark section — the same pending case theme.css
+ * resolves for the colour tokens (packages/ui/scripts/generate-theme.ts), so
+ * things like the wordmark, which swap via `dark:`, match the bar from the
+ * first paint. Keep the two selectors in step.
+ */
+@custom-variant dark (&:is(.dark *, [data-section-tone="pending"]:has(~ main > .dark:first-child, ~ main > :first-child > .dark:first-child) *));
 
 /*
  * Madison is now the design system's default brand (Neon Blue), set in
@@ -265,5 +272,47 @@
     h3.text-3xl {
       font-size: var(--text-2xl);
     }
+  }
+}
+
+/*
+ * Arriving on a page.
+ *
+ * Pages switch normally; then the opening content (the label, headline, intro
+ * and buttons in the first section) rises into place one piece after another.
+ * It hooks onto the existing <Reveal> blocks (prototypes/landing/parts.tsx),
+ * which on the published site deliberately show the opening content instantly
+ * so prerendered pages never flash blank. This animates each block's children
+ * from that already-painted state, so nothing is hidden before CSS runs and the
+ * dark section backgrounds never move. Staggered by each block's own `delay`
+ * (--reveal-delay) plus its position. Only on prerendered pages: in the
+ * client-rendered sandbox, <Reveal> already fades these in itself. Visitors who
+ * ask for reduced motion get the page as is.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-prerendered] main > section:first-child [data-reveal] > * {
+    --arrive-step: calc(var(--duration-fast) * 0.6);
+    animation: page-arrive calc(var(--duration-slow) * 2.4) var(--ease-out) both;
+    animation-delay: calc(var(--reveal-delay, 0ms) + var(--duration-fast) * 0.4);
+  }
+
+  html[data-prerendered] main > section:first-child [data-reveal] > :nth-child(2) {
+    animation-delay: calc(var(--reveal-delay, 0ms) + var(--duration-fast) * 0.4 + var(--arrive-step));
+  }
+
+  html[data-prerendered] main > section:first-child [data-reveal] > :nth-child(3) {
+    animation-delay: calc(var(--reveal-delay, 0ms) + var(--duration-fast) * 0.4 + var(--arrive-step) * 2);
+  }
+
+  html[data-prerendered] main > section:first-child [data-reveal] > :nth-child(n + 4) {
+    animation-delay: calc(var(--reveal-delay, 0ms) + var(--duration-fast) * 0.4 + var(--arrive-step) * 3);
+  }
+}
+
+@keyframes page-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(0.875rem);
+    filter: blur(0.25rem);
   }
 }
