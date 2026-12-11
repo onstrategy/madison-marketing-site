@@ -39,11 +39,11 @@
           "modelsUsed": [
             "Agency-Wide General Assistance Model"
           ],
-          "photo": {
-            "asset": "carson-city-hero.avif",
-            "alt": "Aerial view of Carson City, Nevada",
-            "width": 2015,
-            "height": 1200
+          "collage": {
+            "asset": "carson-city-collage.webp",
+            "alt": "Paper-cut collage of the Nevada State Capitol with its silver cupola, historic downtown storefronts and Sierra foothills",
+            "width": 2000,
+            "height": 1017
           },
           "logoAsset": "carson-city.webp",
           "logoAlt": "Carson City, Nevada",

@@ -39,11 +39,11 @@
           "modelsUsed": [
             "Agency-Wide General Assistance Model"
           ],
-          "photo": {
-            "asset": "wrcog-hero.avif",
-            "alt": "Western Riverside County communities and landscape",
-            "width": 2015,
-            "height": 1200
+          "collage": {
+            "asset": "wrcog-collage.webp",
+            "alt": "Paper-cut collage of Riverside's Mission Inn with its red dome and bell tower, palms, citrus trees and Mount Rubidoux",
+            "width": 2000,
+            "height": 1022
           },
           "logoAsset": "wrcog.avif",
           "logoAlt": "Western Riverside Council of Governments",

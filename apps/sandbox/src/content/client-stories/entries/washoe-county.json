@@ -44,11 +44,11 @@
             "Public Records Request Model",
             "Capital Projects Model"
           ],
-          "photo": {
-            "asset": "washoe-county-hero.avif",
-            "alt": "Aerial view of Washoe County, Nevada",
-            "width": 2015,
-            "height": 1200
+          "collage": {
+            "asset": "washoe-county-collage.webp",
+            "alt": "Paper-cut collage of the Reno Arch over downtown Reno, with the Truckee River, Riverwalk bridge and snow-capped Mount Rose",
+            "width": 2000,
+            "height": 1023
           },
           "logoAsset": "washoe-county.webp",
           "logoAlt": "Washoe County, Nevada",

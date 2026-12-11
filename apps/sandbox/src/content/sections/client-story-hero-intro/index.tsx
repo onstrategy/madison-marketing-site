@@ -1,9 +1,19 @@
+import type { CSSProperties } from "react";
 import { Download } from "lucide-react";
 import { z } from "zod";
 import { Button } from "@madison/ui/button";
+import { cn } from "@madison/ui/utils";
 import { resolveClientStoryImage } from "../../client-stories/assets";
 import { ClientStoryImageInputSchema } from "../../client-stories/image";
 import { Reveal, Eyebrow } from "../../../prototypes/landing/parts";
+// A speckled edge for the collage on very wide screens: opaque in the middle,
+// dissolving into flecks towards the left and right, like the paper texture
+// breaking up. Generated, white with alpha; only its alpha is used.
+import collageEdgeMask from "./collage-edge-mask.png";
+
+const collageEdgeStyle: CSSProperties & Record<"--collage-edge", string> = {
+  "--collage-edge": `url(${collageEdgeMask})`,
+};
 
 const NonEmptyStringSchema = z.string().trim().min(1);
 
@@ -20,7 +30,12 @@ const ClientStoryHeroIntroInputSchema = z
         clientName: NonEmptyStringSchema,
         agencyType: NonEmptyStringSchema,
         modelsUsed: z.array(NonEmptyStringSchema).min(1),
-        photo: ClientStoryImageInputSchema,
+        // The hero backdrop. A story gets either a `collage` (a transparent
+        // landscape illustration that sits along the bottom of the hero,
+        // behind the white details card) or, until its collage exists, a
+        // `photo` (full-bleed, darkened and blurred behind the title).
+        photo: ClientStoryImageInputSchema.optional(),
+        collage: ClientStoryImageInputSchema.optional(),
         logoAsset: LogoAssetSchema,
         logoAlt: NonEmptyStringSchema,
         logoWidth: z.number().int().positive(),
@@ -30,7 +45,10 @@ const ClientStoryHeroIntroInputSchema = z
         // does not carry a button that goes nowhere.
         showDownloadButton: z.boolean().default(true),
       })
-      .strict(),
+      .strict()
+      .refine(({ photo, collage }) => photo !== undefined || collage !== undefined, {
+        message: "hero needs a photo or a collage",
+      }),
     intro: z
       .object({
         headline: NonEmptyStringSchema,
@@ -69,7 +87,8 @@ const ClientStoryHeroIntroPropsSchema = ClientStoryHeroIntroInputSchema.transfor
   ({ hero, intro }) => ({
     hero: {
       ...hero,
-      photo: resolveClientStoryImage(hero.photo),
+      photo: hero.photo ? resolveClientStoryImage(hero.photo) : undefined,
+      collage: hero.collage ? resolveClientStoryImage(hero.collage) : undefined,
       logo: {
         src: resolveLogo(hero.logoAsset),
         alt: hero.logoAlt,
@@ -98,7 +117,7 @@ function HeroMetaCard({
   data: ClientStoryHeroIntroProps["hero"];
 }) {
   return (
-    <div className="light grid grid-cols-1 divide-y divide-border-default rounded-2xl border border-default bg-surface shadow-xl sm:grid-cols-[auto_1fr_1fr_1.6fr] sm:divide-x sm:divide-y-0">
+    <div className="light grid grid-cols-1 divide-y divide-border-default rounded-2xl border border-default bg-surface shadow-xl md:grid-cols-[auto_1fr_1fr_1.6fr] md:divide-x md:divide-y-0">
       <div className="flex items-center justify-center p-6 sm:px-10">
         <span className="flex size-20 items-center justify-center rounded-full border border-default bg-plate p-4">
           <img
@@ -148,20 +167,31 @@ function HeroSection({
   data: ClientStoryHeroIntroProps["hero"];
 }) {
   return (
-    <section className="dark relative border-b border-default bg-app">
-      <div className="absolute inset-0 overflow-hidden">
-        <img
-          src={data.photo.url}
-          alt={data.photo.alt}
-          width={data.photo.width}
-          height={data.photo.height}
-          loading="lazy"
-          className="size-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-app via-app/70 to-app/30" />
-        <div className="absolute inset-0 bg-app/60" />
-      </div>
-      <div className="relative mx-auto max-w-6xl px-gutter pt-28 pb-16 sm:pb-40 lg:px-0 lg:pt-40">
+    // Below `md` the details card sits in this section's flow, and the cream of
+    // the intro below rises up behind it (see the card wrapper), so the
+    // hero's bottom rule only shows from `md` up, where the card straddles it.
+    <section className="dark relative border-default bg-app md:border-b">
+      {data.photo && !data.collage ? (
+        <div className="absolute inset-0 overflow-hidden">
+          <img
+            src={data.photo.url}
+            alt={data.photo.alt}
+            width={data.photo.width}
+            height={data.photo.height}
+            loading="lazy"
+            className="size-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-app via-app/70 to-app/30" />
+          <div className="absolute inset-0 bg-app/60" />
+        </div>
+      ) : null}
+      <div
+        className={
+          data.collage
+            ? "relative mx-auto max-w-6xl px-gutter pt-28 pb-8 lg:px-0 lg:pt-40"
+            : "relative mx-auto max-w-6xl px-gutter pt-28 pb-16 md:pb-40 lg:px-0 lg:pt-40"
+        }
+      >
         <Reveal>
           <Eyebrow className="mb-6 text-brand-accent">{data.kicker}</Eyebrow>
           {/* Long, benefit-driven titles ("Reclaiming $11,000 in Staff Time
@@ -175,7 +205,14 @@ function HeroSection({
               text-3xl on phones (one step up from the old text-2xl) so it
               reads as the page's primary headline against IntroSection's
               now-smaller headline below; unchanged from md up. */}
-          <h1 className="mb-8 max-w-4xl text-balance font-serif text-3xl font-medium tracking-tight text-primary md:text-4xl">
+          <h1
+            className={cn(
+              "mb-8 max-w-4xl text-balance font-serif text-3xl font-medium tracking-tight text-primary md:text-4xl",
+              // With the collage the title shares the hero with the artwork,
+              // so on desktop it stays within the left 60% of the content.
+              data.collage && "lg:max-w-3/5",
+            )}
+          >
             {data.title}
           </h1>
           {data.showDownloadButton ? (
@@ -187,8 +224,41 @@ function HeroSection({
           ) : null}
         </Reveal>
       </div>
-      {/* Below `sm`, HeroMetaCard stacks to 4 rows (see its own
-          `sm:grid-cols-...`) and its total height then depends on this
+      {data.collage ? (
+        // Decorative scene along the bottom of the hero. It sits in normal
+        // flow after the title, pulled well up on desktop (a share of the page
+        // width, so it scales with the artwork) so its empty sky tucks behind
+        // the title block and the hills rise close beneath the button. It is
+        // deliberately not positioned, so the (positioned) title block paints
+        // above it and stays clickable. The details card
+        // below straddles this image's bottom edge (see the card wrapper).
+        //
+        // On very wide screens the artwork stops growing at the 2xl
+        // breakpoint width and stays centred, its left and right edges fading
+        // into the hero, so it never towers over the title or fills the whole
+        // display. The pull-up is on the image, so its percentage is of this
+        // capped width rather than the full screen. The fade (a mask) makes
+        // this its own layer, painted above the title block, so it ignores
+        // the pointer to keep the button beneath it clickable. The mask is
+        // taller than any collage and anchored to the bottom, so its flecks
+        // keep their shape whatever the artwork's proportions.
+        <div
+          className="pointer-events-none mx-auto max-w-(--breakpoint-2xl) 2xl:[mask-image:var(--collage-edge)] 2xl:[mask-size:100%_auto] 2xl:[mask-position:bottom] 2xl:[mask-repeat:no-repeat]"
+          style={collageEdgeStyle}
+        >
+          <img
+            src={data.collage.url}
+            alt={data.collage.alt}
+            width={data.collage.width}
+            height={data.collage.height}
+            className="block h-auto w-full sm:-mt-8 lg:-mt-[18%]"
+          />
+        </div>
+      ) : null}
+      {/* Below `md`, HeroMetaCard stacks to 4 rows (see its own
+          `md:grid-cols-...`; at `sm` its four columns are too narrow and a
+          story listing many models would grow tall enough to cover the
+          Download button) and its total height then depends on this
           story's own content — how many AI models are listed, whether
           agency type wraps a line, etc. — so it varies story to story. A
           `translate-y-1/2` overhang (half of the card's own, variable
@@ -196,7 +266,7 @@ function HeroSection({
           can never clear every story's card at once: tuning the padding
           for one story's height leaves a taller card from another story
           overlapping the intro text below, which is exactly the bug this
-          replaced. Below `sm`, the card is back in normal flow instead —
+          replaced. Below `md`, the card is back in normal flow instead —
           `mt-8` pushes it down (further from the Download button above,
           leaving room for it to sit lower against the section boundary;
           paired with IntroSection's reduced `pt-12` below so the card
@@ -206,12 +276,31 @@ function HeroSection({
           that exact amount, so overlap is structurally impossible
           regardless of content. `relative` (all sizes) keeps the card
           painting above the absolutely-positioned photo behind it — see
-          the equivalent `relative` on the text block above. At `sm` and
-          up the card is a single row (predictable height), so the
-          original straddle mechanics (`absolute` + `translate-y-1/2`)
-          are unchanged there. */}
-      <div className="relative mt-8 px-gutter sm:absolute sm:inset-x-0 sm:bottom-0 sm:mt-0 sm:translate-y-1/2 lg:px-0">
-        <div className="mx-auto max-w-6xl">
+          the equivalent `relative` on the text block above. At `md` and
+          up the card is a single row and straddles the hero's bottom
+          edge (see the note on the next element). */}
+      {/* At `md` and up the card hangs a FIXED distance (`translate-y-16`,
+          half the height of a one-model card) below the hero, rather than
+          half its own height. A story that lists many AI models gets a
+          taller card, and that extra height now grows upward over the
+          artwork instead of down into the intro, so IntroSection's fixed
+          top padding leaves the same gap under every story's card. */}
+      <div
+        className={
+          data.collage
+            ? "relative -mt-6 px-gutter md:absolute md:inset-x-0 md:bottom-0 md:mt-0 md:translate-y-16 lg:px-0"
+            : "relative mt-8 px-gutter md:absolute md:inset-x-0 md:bottom-0 md:mt-0 md:translate-y-16 lg:px-0"
+        }
+      >
+        {/* Phones and small tablets: the card only just overlaps the hero
+            image (1.5rem, so most of the artwork stays visible), then the
+            intro's cream takes over behind the rest of it and runs on into
+            the intro section. */}
+        <div
+          aria-hidden
+          className="light absolute inset-x-0 top-6 bottom-0 bg-app md:hidden"
+        />
+        <div className="relative mx-auto max-w-6xl">
           <Reveal delay={100}>
             <HeroMetaCard data={data} />
           </Reveal>
@@ -223,12 +312,23 @@ function HeroSection({
 
 function IntroSection({
   data,
+  closerToCard,
 }: {
   data: ClientStoryHeroIntroProps["intro"];
+  // With a collage hero the details card sits tight against the artwork, so
+  // on phones (where the card is in normal flow) the intro text is brought
+  // closer beneath it. From `md` up the card overhangs a fixed 4rem whatever
+  // its height, so one padding (overhang + gap) suits every story.
+  closerToCard: boolean;
 }) {
   const showFeaturePhoto = Boolean(data.photo) && data.photoStyle === "feature";
   return (
-    <section className="border-b border-default bg-app px-gutter pb-18 sm:pb-26 pt-12 sm:pt-44">
+    <section
+      className={cn(
+        "border-b border-default bg-app px-gutter pb-18 sm:pb-26 pt-12 md:pt-32",
+        closerToCard && "pt-6 md:pt-32",
+      )}
+    >
       <div
         className={
           showFeaturePhoto
@@ -301,7 +401,7 @@ export default function ClientStoryHeroIntroSection({
   return (
     <>
       <HeroSection data={hero} />
-      <IntroSection data={intro} />
+      <IntroSection data={intro} closerToCard={Boolean(hero.collage)} />
     </>
   );
 }

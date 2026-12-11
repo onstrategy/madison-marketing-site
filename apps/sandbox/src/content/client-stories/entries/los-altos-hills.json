@@ -40,11 +40,11 @@
             "Agency-Wide General Assistance Model",
             "Community Development"
           ],
-          "photo": {
-            "asset": "los-altos-hills-hero.avif",
-            "alt": "Aerial view of Los Altos Hills and the surrounding green hills",
-            "width": 2015,
-            "height": 1200
+          "collage": {
+            "asset": "los-altos-hills-collage.webp",
+            "alt": "Paper-cut collage of the Westwind Community Barn on a hilltop, with grazing horses, oak trees and pasture fences",
+            "width": 2000,
+            "height": 846
           },
           "logoAsset": "los-altos.webp",
           "logoAlt": "Town of Los Altos Hills, California",

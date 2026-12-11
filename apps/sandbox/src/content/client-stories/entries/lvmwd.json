@@ -39,11 +39,11 @@
           "modelsUsed": [
             "Agency-Wide AI Assistant"
           ],
-          "photo": {
-            "asset": "lvmwd-hero.jpg",
-            "alt": "Las Virgenes Municipal Water District service area",
-            "width": 2015,
-            "height": 1200
+          "collage": {
+            "asset": "lvmwd-collage.webp",
+            "alt": "Paper-cut collage of Las Virgenes Reservoir among the Santa Monica Mountains, with oaks, chaparral and hillside homes",
+            "width": 2000,
+            "height": 946
           },
           "logoAsset": "las-virgenes.webp",
           "logoAlt": "Las Virgenes Municipal Water District",
