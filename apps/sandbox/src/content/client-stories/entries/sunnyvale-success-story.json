@@ -44,11 +44,11 @@
             "Community Development",
             "Planning"
           ],
-          "photo": {
-            "asset": "sunnyvale-hero.jpg",
-            "alt": "City of Sunnyvale, California",
-            "width": 1920,
-            "height": 1080
+          "collage": {
+            "asset": "sunnyvale-collage.webp",
+            "alt": "Paper-cut collage of historic Murphy Avenue in Sunnyvale, with Spanish-style storefronts, café tables and apricot orchards",
+            "width": 2000,
+            "height": 1052
           },
           "logoAsset": "sunnyvale-story.png",
           "logoAlt": "City of Sunnyvale",

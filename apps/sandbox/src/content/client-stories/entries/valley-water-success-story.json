@@ -46,11 +46,11 @@
             "Environmental",
             "Finance"
           ],
-          "photo": {
-            "asset": "valley-water-hero.jpg",
-            "alt": "Valley Water, Santa Clara County, California",
-            "width": 1920,
-            "height": 1080
+          "collage": {
+            "asset": "valley-water-collage.webp",
+            "alt": "Paper-cut collage of Anderson Dam and Reservoir, with a water treatment plant, Coyote Creek and golden hills",
+            "width": 2000,
+            "height": 912
           },
           "logoAsset": "valley-water-story.png",
           "logoAlt": "Valley Water",

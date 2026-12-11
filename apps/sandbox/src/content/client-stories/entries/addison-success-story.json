@@ -41,11 +41,11 @@
             "Human Resources Model",
             "Custom Assistant for Addison Airport"
           ],
-          "photo": {
-            "asset": "addison-hero.avif",
-            "alt": "Addison, Texas municipal landscape",
-            "width": 1920,
-            "height": 1080
+          "collage": {
+            "asset": "addison-collage.webp",
+            "alt": "Paper-cut collage of Addison: the Addison water tower above colorful town buildings, market tents, palms and sand dunes",
+            "width": 2000,
+            "height": 979
           },
           "logoAsset": "addison.webp",
           "logoAlt": "Town of Addison, Texas",

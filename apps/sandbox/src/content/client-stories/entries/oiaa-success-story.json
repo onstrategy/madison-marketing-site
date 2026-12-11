@@ -42,11 +42,11 @@
           "modelsUsed": [
             "Organization-wide"
           ],
-          "photo": {
-            "asset": "ontario-hero.jpg",
-            "alt": "Ontario International Airport",
-            "width": 1920,
-            "height": 1080
+          "collage": {
+            "asset": "oiaa-collage.webp",
+            "alt": "Paper-cut collage of the Ontario International Airport control tower, with terminals, a departing plane and the San Gabriel Mountains",
+            "width": 2000,
+            "height": 1037
           },
           "logoAsset": "oiaa.png",
           "logoAlt": "Ontario International Airport Authority",

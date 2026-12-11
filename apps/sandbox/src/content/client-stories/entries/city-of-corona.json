@@ -41,11 +41,11 @@
             "Procurement and Contracts Model",
             "Community Development"
           ],
-          "photo": {
-            "asset": "city-of-corona-hero.avif",
-            "alt": "Aerial view of the City of Corona, California",
-            "width": 2015,
-            "height": 1200
+          "collage": {
+            "asset": "city-of-corona-collage.webp",
+            "alt": "Paper-cut collage of a Grand Boulevard street lamp and historic mansion in Corona, with the circular boulevard, citrus trees and foothills",
+            "width": 2000,
+            "height": 1030
           },
           "logoAsset": "corona.webp",
           "logoAlt": "City of Corona, California",
