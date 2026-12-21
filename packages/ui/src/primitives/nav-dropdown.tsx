@@ -1,5 +1,5 @@
 import * as NavigationMenuPrimitive from "@radix-ui/react-navigation-menu";
-import { ChevronDown, type LucideIcon } from "lucide-react";
+import { ArrowRight, ChevronDown, type LucideIcon } from "lucide-react";
 
 import { cn } from "../ui/utils";
 
@@ -20,6 +20,21 @@ export interface NavDropdownItem {
   description?: string;
 }
 
+/** A titled column of links — the building block of the `variant="mega"` panel's column layout. */
+export interface NavDropdownSection {
+  title: string;
+  items: NavDropdownItem[];
+}
+
+/** A highlighted call-out pinned to the end of the mega panel's columns. */
+export interface NavDropdownFeature {
+  title: string;
+  description: string;
+  href: string;
+  /** Link text, e.g. "Book a demo". */
+  cta: string;
+}
+
 interface NavDropdownProps {
   /** The trigger label, e.g. "Platform". */
   label: string;
@@ -30,6 +45,15 @@ interface NavDropdownProps {
    * that belong in this menu but don't deserve full card billing.
    */
   secondaryItems?: NavDropdownItem[];
+  /**
+   * Titled link columns for `variant="mega"`. When given, the panel renders as
+   * a full-width, centered column layout (muted column titles, icon + label +
+   * description rows, no cards) instead of the card grid, and `items` is only
+   * used as a fallback. Pair with `feature` for a closing call-out.
+   */
+  sections?: NavDropdownSection[];
+  /** Call-out shown as the last column of a `sections` mega panel. */
+  feature?: NavDropdownFeature;
   /**
    * `"list"` (default) — the original compact single-column menu.
    * `"mega"` — a wider panel: `items` render as a 2-column card grid (icon,
@@ -58,6 +82,8 @@ function NavDropdown({
   label,
   items,
   secondaryItems,
+  sections,
+  feature,
   variant = "list",
   className,
   contentClassName,
@@ -65,7 +91,15 @@ function NavDropdown({
   contentTheme = "light",
 }: NavDropdownProps) {
   return (
-    <NavigationMenuPrimitive.Root className={cn("relative z-dropdown", className)}>
+    <NavigationMenuPrimitive.Root
+      className={cn(
+        // A column mega panel anchors to the navbar (its nearest positioned
+        // ancestor) rather than to this trigger, so it can span and center
+        // under the whole bar instead of hanging off the "Platform" label.
+        sections && variant === "mega" ? "static" : "relative z-dropdown",
+        className,
+      )}
+    >
       <NavigationMenuPrimitive.List className="m-0 flex list-none items-center p-0">
         <NavigationMenuPrimitive.Item>
           <NavigationMenuPrimitive.Trigger
@@ -84,7 +118,10 @@ function NavDropdown({
           <NavigationMenuPrimitive.Content
             className={cn(
               contentTheme !== "inherit" && contentTheme,
-              "absolute left-0 top-full mt-3 rounded-lg",
+              "rounded-lg",
+              // Column mega panels are rendered inside the Viewport below, which
+              // positions them; every other panel hangs off its own trigger.
+              !(sections && variant === "mega") && "absolute left-0 top-full mt-3",
               // Mega panels are a fixed, slightly see-through tint of
               // `bg-surface` — no `backdrop-blur`/`backdrop-saturate`. Those
               // read differently depending on what's rendered underneath (a
@@ -95,12 +132,82 @@ function NavDropdown({
               // List panels stay plain and fully opaque, which reads better
               // for a short menu.
               variant === "mega"
-                ? "w-120 border border-default bg-surface/95 p-4 shadow-2xl"
+                ? sections
+                  ? "w-full border border-default bg-surface p-8 shadow-2xl"
+                  : "w-120 border border-default bg-surface/95 p-4 shadow-2xl"
                 : "min-w-52 border border-default bg-surface p-1.5 shadow-lg",
               contentClassName,
             )}
           >
-            {variant === "mega" ? (
+            {variant === "mega" && sections ? (
+              <>
+              <div className="grid grid-cols-[1.6fr_1fr_1fr] gap-x-10">
+                {sections.map((section) => (
+                  <div key={section.title}>
+                    <div className="mb-4 font-sans text-xs font-normal uppercase tracking-widest text-muted">
+                      {section.title}
+                    </div>
+                    <ul className="m-0 flex list-none flex-col gap-1 p-0">
+                      {section.items.map((item) => (
+                        <li key={item.label}>
+                          <NavigationMenuPrimitive.Link asChild>
+                            <a
+                              href={item.href}
+                              aria-current={item.active ? "page" : undefined}
+                              className="group/item -mx-3 flex items-start gap-3 rounded-lg px-3 py-2.5 outline-none transition-colors hover:bg-hover focus-visible:ring-[length:var(--ring-width)] focus-visible:ring-brand/50"
+                            >
+                              {item.icon ? (
+                                <item.icon
+                                  aria-hidden="true"
+                                  className="mt-0.5 size-4.5 shrink-0 text-brand-accent"
+                                />
+                              ) : null}
+                              <span>
+                                <span
+                                  className={cn(
+                                    "block text-sm font-semibold",
+                                    item.active ? "text-brand-accent" : "text-primary",
+                                  )}
+                                >
+                                  {item.label}
+                                </span>
+                                {item.description ? (
+                                  <span className="mt-0.5 block text-sm leading-snug text-secondary">
+                                    {item.description}
+                                  </span>
+                                ) : null}
+                              </span>
+                            </a>
+                          </NavigationMenuPrimitive.Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+              {feature ? (
+                <NavigationMenuPrimitive.Link asChild>
+                  <a
+                    href={feature.href}
+                    className="mt-6 flex items-center justify-between gap-6 rounded-lg bg-panel px-5 py-4 outline-none transition-colors hover:bg-hover focus-visible:ring-[length:var(--ring-width)] focus-visible:ring-brand/50"
+                  >
+                    <span>
+                      <span className="block text-sm font-semibold text-primary">
+                        {feature.title}
+                      </span>
+                      <span className="mt-0.5 block text-sm text-secondary">
+                        {feature.description}
+                      </span>
+                    </span>
+                    <span className="flex shrink-0 items-center gap-1.5 text-sm font-semibold text-brand-accent">
+                      {feature.cta}
+                      <ArrowRight aria-hidden="true" className="size-4" />
+                    </span>
+                  </a>
+                </NavigationMenuPrimitive.Link>
+              ) : null}
+              </>
+            ) : variant === "mega" ? (
               <>
                 {/* Primary set — a 2-column card grid, one per featured destination. */}
                 <ul className="m-0 grid grid-cols-2 gap-2.5 p-0">
@@ -191,6 +298,11 @@ function NavDropdown({
           </NavigationMenuPrimitive.Content>
         </NavigationMenuPrimitive.Item>
       </NavigationMenuPrimitive.List>
+      {sections && variant === "mega" ? (
+        // Spans the navbar row (the nearest positioned ancestor, since the
+        // Root is static above) so the panel sits centered under the whole bar.
+        <NavigationMenuPrimitive.Viewport className="absolute inset-x-0 top-full z-dropdown mt-1 w-full" />
+      ) : null}
     </NavigationMenuPrimitive.Root>
   );
 }
