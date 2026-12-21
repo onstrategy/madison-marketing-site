@@ -44,3 +44,5 @@ Added after the capture (not from the live site):
 - `threefold-logo.svg` — supplied directly ("logo-light.svg"), Threefold logo (white, for the dark callout box) on the 027 recap
 - `ai-powering-services-threefold-card.avif` — supplied directly (cover for AI In Action 027), converted to AVIF
 - `onboarding-electeds-card.jpg` — supplied directly (cover for AI In Action 029), kept as JPEG
+- `peter-pirnejad.webp` — https://publicpolicy.pepperdine.edu/newsroom/images/main/peter-newsroom-main-550x550.png, the headshot named in the AI In Action 030 brief, cropped and converted to WebP
+- `responsible-ai-from-policy-to-practice-card.jpg` — supplied directly (cover for AI In Action 030), kept as JPEG

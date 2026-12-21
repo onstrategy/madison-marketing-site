@@ -1,0 +1,229 @@
+{
+  "id": "responsible-ai-from-policy-to-practice",
+  "path": "/responsible-ai-from-policy-to-practice/",
+  "order": 0,
+  "sourceUrl": "https://www.madisonai.com/Responsible_AI_From_Policy_to_Practice",
+  "metadata": {
+    "title": "Responsible AI, From Policy to Practice",
+    "description": "Dr. Peter Pirnejad of Pepperdine’s Davenport Institute and Erica Olsen of Madison AI share five lessons for turning your agency’s AI policy into practice.",
+    "seoTitle": "Responsible AI, From Policy to Practice"
+  },
+  "card": {
+    "title": "Responsible AI, From Policy to Practice",
+    "imageAsset": "responsible-ai-from-policy-to-practice-card.jpg",
+    "imageAlt": "Responsible AI, From Policy to Practice"
+  },
+  "sections": [
+    {
+      "type": "webinar-hero",
+      "props": {
+        "category": "AI In Action Webinar",
+        "title": "Responsible AI, From Policy to Practice",
+        "subtitle": "Most agencies have an AI policy by now. Fewer have a plan for what comes next."
+      }
+    },
+    {
+      "type": "article-copy",
+      "props": {
+        "paragraphs": [
+          "Dr. Peter Pirnejad, Executive Director of the Davenport Institute at Pepperdine University, joined Erica Olsen, CEO of Madison AI, to lay out what that plan looks like. Here are five lessons your team can use right away."
+        ],
+        "callout": {
+          "title": "Applied AI in Local Government: Practical Skills for Public Sector Leaders",
+          "body": {
+            "content": [
+              "For workshop updates or scholarship information, email Dr. Peter Pirnejad at ",
+              {
+                "type": "link",
+                "text": "peter.pirnejad@pepperdine.edu",
+                "href": "mailto:peter.pirnejad@pepperdine.edu"
+              },
+              "."
+            ]
+          },
+          "link": {
+            "label": "Learn more",
+            "href": "https://publicpolicy.pepperdine.edu/davenport-institute/training/ai-local-government.htm"
+          }
+        }
+      }
+    },
+    {
+      "type": "webinar-segment",
+      "props": {
+        "anchor": "tip1",
+        "heading": "Your AI Policy Is the Starting Line",
+        "paragraphs": [
+          "Policy says what’s permitted; guidelines show staff how to use the tools well; and strategy points them at the work that matters most. Skip the last two and the gap shows up fast. AI slop moves down the line unchecked. When two people on a team of ten use AI heavily, the other eight drown in what they produce. Double your output, and the person after you becomes the bottleneck.",
+          "Erica’s standard: let AI carry the administrative lift, and keep the critical thinking for yourself. Before you hand off anything AI helped write, ask whether the next person can act on it in two minutes."
+        ],
+        "quotes": [
+          {
+            "quote": "\"More is not better, and that’s the problem.\"",
+            "attribution": "Dr. Peter Pirnejad, Executive Director, Davenport Institute at Pepperdine University",
+            "portrait": {
+              "asset": "peter-pirnejad.webp",
+              "alt": "Dr. Peter Pirnejad, Executive Director, Davenport Institute at Pepperdine University"
+            }
+          },
+          {
+            "quote": "\"When you hand it to the next person, it’s ready for them, and it’s not full of a bunch of AI slop.\"",
+            "attribution": "Erica Olsen, CEO, Madison AI",
+            "portrait": {
+              "asset": "erica-olsen-ceo-madison-ai-220d8018.png",
+              "alt": "Erica Olsen, CEO, Madison AI"
+            }
+          }
+        ],
+        "videos": [
+          {
+            "title": "030 AI In Action: Your AI Policy Is the Starting Line",
+            "wistiaId": "jred1ruxkq",
+            "startSeconds": 647
+          }
+        ]
+      }
+    },
+    {
+      "type": "webinar-segment",
+      "props": {
+        "anchor": "tip2",
+        "heading": "Guidelines Travel Further Than Rules",
+        "paragraphs": [
+          "Boston built its guidelines on one idea: staff still own the judgment. San Jose treats its guidelines as a living document. Seattle led with restriction, and Peter sees the predictable result. Staff turn to shadow AI on personal phones and home accounts, outside every guardrail you set.",
+          "Peter’s standard: teach judgment first. Write rules you can update as the tools change."
+        ],
+        "quotes": [
+          {
+            "quote": "\"Technology enables our work but it doesn’t excuse our judgment.\"",
+            "attribution": "Dr. Peter Pirnejad, Executive Director, Davenport Institute at Pepperdine University",
+            "portrait": {
+              "asset": "peter-pirnejad.webp",
+              "alt": "Dr. Peter Pirnejad, Executive Director, Davenport Institute at Pepperdine University"
+            }
+          }
+        ],
+        "videos": [
+          {
+            "title": "030 AI In Action: Guidelines Travel Further Than Rules",
+            "wistiaId": "jred1ruxkq",
+            "startSeconds": 999
+          }
+        ]
+      }
+    },
+    {
+      "type": "webinar-segment",
+      "props": {
+        "anchor": "tip3",
+        "heading": "Four Rules That Keep AI Use Defensible",
+        "paragraphs": [
+          "Peter’s four rules: use approved tools, keep personal information out of prompts, check every output before it leaves your desk, and own the result. His test for any prompt: if a member of the public read this chat, would it cause concern?",
+          "Erica shared what she’s seeing now. Agencies are producing AI chat history in response to public records requests. Treat it like any other record, and know the retention schedule for your chat history."
+        ],
+        "quotes": [
+          {
+            "quote": "\"The test is if anybody in the public were to get a copy of that chat, of that prompt, would that cause any concern?\"",
+            "attribution": "Dr. Peter Pirnejad, Executive Director, Davenport Institute at Pepperdine University",
+            "portrait": {
+              "asset": "peter-pirnejad.webp",
+              "alt": "Dr. Peter Pirnejad, Executive Director, Davenport Institute at Pepperdine University"
+            }
+          },
+          {
+            "quote": "\"It is a public record. We should treat it as such.\"",
+            "attribution": "Erica Olsen, CEO, Madison AI",
+            "portrait": {
+              "asset": "erica-olsen-ceo-madison-ai-220d8018.png",
+              "alt": "Erica Olsen, CEO, Madison AI"
+            }
+          }
+        ],
+        "videos": [
+          {
+            "title": "030 AI In Action: Four Rules That Keep AI Use Defensible",
+            "wistiaId": "jred1ruxkq",
+            "startSeconds": 1311
+          }
+        ]
+      }
+    },
+    {
+      "type": "webinar-segment",
+      "props": {
+        "anchor": "tip4",
+        "heading": "Know Where Your Data Goes",
+        "paragraphs": [
+          "Business and enterprise AI plans don’t train on your data by default. Training is only the first question. Ask how long the provider keeps your data, including after you delete it, and what exceptions apply, such as feedback clicks and legal holds. Then set your agency’s own retention policy in the tool. For Copilot, retention follows your Microsoft policies.",
+          "A promise not to train doesn’t make sensitive uploads safe. Prompts and outputs may still be public records you need to retain. Be forthright about how you use AI and cite the source every time. When a council member asks where a figure came from, you point to the record on the spot."
+        ],
+        "quotes": [
+          {
+            "quote": "\"Now, if you have a free version, all bets are off.\"",
+            "attribution": "Dr. Peter Pirnejad, Executive Director, Davenport Institute at Pepperdine University",
+            "portrait": {
+              "asset": "peter-pirnejad.webp",
+              "alt": "Dr. Peter Pirnejad, Executive Director, Davenport Institute at Pepperdine University"
+            }
+          }
+        ],
+        "videos": [
+          {
+            "title": "030 AI In Action: Know Where Your Data Goes",
+            "wistiaId": "jred1ruxkq",
+            "startSeconds": 1745
+          }
+        ]
+      }
+    },
+    {
+      "type": "webinar-segment",
+      "props": {
+        "anchor": "tip5",
+        "heading": "Pilot Small, Then Decide With Evidence",
+        "paragraphs": [
+          "Good pilots are small, public and owned by someone who knows what good looks like. Peter’s model: five users, six weeks, one question. Can we answer holiday schedule questions faster, more accurately and with sources? Build the system to answer only from documents you choose, cite them and say “I don’t know” when the answer isn’t there. Decide in advance how every pilot ends: expand, revise or stop.",
+          "Erica’s warning: teams reach for the hardest problem first. Start with high-volume, text-heavy work staff repeat every week."
+        ],
+        "quotes": [
+          {
+            "quote": "\"The goal is not to get the pilot right, the goal is to get good at pilots.\"",
+            "attribution": "Dr. Peter Pirnejad, Executive Director, Davenport Institute at Pepperdine University",
+            "portrait": {
+              "asset": "peter-pirnejad.webp",
+              "alt": "Dr. Peter Pirnejad, Executive Director, Davenport Institute at Pepperdine University"
+            }
+          }
+        ],
+        "videos": [
+          {
+            "title": "030 AI In Action: Pilot Small, Then Decide With Evidence",
+            "wistiaId": "jred1ruxkq",
+            "startSeconds": 2375
+          }
+        ]
+      }
+    },
+    {
+      "type": "webinar-full-session",
+      "props": {
+        "anchor": "full",
+        "heading": "Responsible AI, From Policy to Practice",
+        "videoTitle": "030 AI In Action: Policy, Strategy and Responsible AI Use Video",
+        "wistiaId": "jred1ruxkq"
+      }
+    },
+    {
+      "type": "client-logos",
+      "props": {}
+    },
+    {
+      "type": "news-cta",
+      "props": {
+        "title": "Book a demo today",
+        "description": "Fill in the form and our team will get back to you within one business day.",
+        "primaryCta": "Book a demo"
+      }
+    }
+  ]
+}

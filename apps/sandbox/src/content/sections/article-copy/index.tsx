@@ -11,15 +11,17 @@ const ArticleLinkSchema = z
   .object({
     type: z.literal("link"),
     text: NonEmptyStringSchema,
-    // https URL, or a flat in-site path (e.g. a PDF served from the site).
+    // https URL, an email address (mailto:), or a flat in-site path (e.g. a PDF
+    // served from the site).
     href: z
       .string()
       .refine(
         (href) =>
           /^\/(?!\/)/.test(href) ||
+          /^mailto:[^\s@]+@[^\s@]+$/.test(href) ||
           (z.string().url().safeParse(href).success &&
             href.startsWith("https://")),
-        { message: "must use an https URL or an in-site path" },
+        { message: "must use an https URL, a mailto address, or an in-site path" },
       ),
   })
   .strict();
@@ -28,7 +30,9 @@ const ArticleParagraphSchema = z.union([
   NonEmptyStringSchema,
   z
     .object({
-      content: z.array(z.union([NonEmptyStringSchema, ArticleLinkSchema])).min(1),
+      // Not trimmed: the space between a run of text and the link beside it
+      // lives at the end of the string.
+      content: z.array(z.union([z.string().min(1), ArticleLinkSchema])).min(1),
       emphasis: z.boolean().optional(),
     })
     .strict(),
@@ -72,7 +76,7 @@ const ArticleCopyPropsSchema = z
     callout: z
       .object({
         title: NonEmptyStringSchema,
-        body: NonEmptyStringSchema.optional(),
+        body: ArticleParagraphSchema.optional(),
         // Optional partner logo (an asset in webinars/assets) shown above the
         // title; meant for a light-on-transparent mark, as the box is dark.
         logo: z
@@ -126,8 +130,10 @@ function ArticleParagraphContent({ paragraph }: { paragraph: ArticleParagraph })
       <a
         key={`${part.href}-${index}`}
         href={part.href}
-        target="_blank"
-        rel="noopener noreferrer"
+        // An email link opens the reader's mail app, so it needs no new tab.
+        {...(part.href.startsWith("mailto:")
+          ? {}
+          : { target: "_blank", rel: "noopener noreferrer" })}
         className="font-semibold text-brand-accent underline-offset-4 hover:underline"
       >
         {part.text}
@@ -273,7 +279,9 @@ export default function ArticleCopySection({
                 {callout.title}
               </h3>
               {callout.body ? (
-                <p className="mt-3 leading-relaxed text-secondary">{callout.body}</p>
+                <p className="mt-3 leading-relaxed text-secondary">
+                  <ArticleParagraphContent paragraph={callout.body} />
+                </p>
               ) : null}
               {callout.link ? (
                 <Button
