@@ -92,8 +92,9 @@ export function Hero() {
           </Reveal>
           <Reveal delay={120}>
             <p className="mt-6 max-w-md text-pretty text-lg text-secondary">
-              One platform for staff, elected officials, and citizens, built from
-              your community&rsquo;s own record.
+              Every decision, dollar, permit, and promise made accessible. The
+              platform for staff, elected officials, and citizens built from
+              your record.
             </p>
           </Reveal>
           <Reveal delay={180}>
