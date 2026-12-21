@@ -1,8 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, Copy, Download, Monitor, Smartphone } from "lucide-react";
 import { Button } from "@madison/ui/button";
 import { cn } from "@madison/ui/utils";
+import type { DesignName } from "../../content/newsletter/core";
+import { DesignPicker } from "../../content/newsletter/design-picker";
 import { AI_IN_ACTION_RECAP } from "../../content/newsletter/example";
+import { NewsletterGate } from "../../content/newsletter/gate";
 import { renderNewsletter, toPreview } from "../../content/newsletter/template";
 
 // A design proposal for the AI In Action recap newsletter, sent from HubSpot.
@@ -10,25 +13,34 @@ import { renderNewsletter, toPreview } from "../../content/newsletter/template";
 // newsletter builder uses), filled with the recap's exact copy. This page only
 // previews it and hands it over.
 
-const emailHtml = renderNewsletter(AI_IN_ACTION_RECAP);
-
 type Width = "desktop" | "phone";
 type CopyState = "idle" | "copied" | "failed";
 
 const WIDTHS: Record<Width, string> = {
-  desktop: "w-full max-w-3xl",
+  desktop: "w-full max-w-4xl",
   phone: "w-96",
 };
 
 export default function NewsletterEmailPrototype() {
+  return (
+    <NewsletterGate pageName="the newsletter designs" submitLabel="Open the designs">
+      <NewsletterDesigns />
+    </NewsletterGate>
+  );
+}
+
+function NewsletterDesigns() {
+  const [design, setDesign] = useState<DesignName>("simple");
   const [width, setWidth] = useState<Width>("desktop");
   const [copy, setCopy] = useState<CopyState>("idle");
   const [height, setHeight] = useState(2400);
   const [srcDoc, setSrcDoc] = useState("");
   const frame = useRef<HTMLIFrameElement | null>(null);
 
+  const emailHtml = useMemo(() => renderNewsletter({ ...AI_IN_ACTION_RECAP, design }), [design]);
+
   // The preview needs the page's own address, which only exists in the browser.
-  useEffect(() => setSrcDoc(toPreview(emailHtml, window.location.origin)), []);
+  useEffect(() => setSrcDoc(toPreview(emailHtml, window.location.origin)), [emailHtml]);
 
   useEffect(() => {
     if (copy === "idle") return;
@@ -65,7 +77,7 @@ export default function NewsletterEmailPrototype() {
     const url = URL.createObjectURL(new Blob([emailHtml], { type: "text/html" }));
     const link = document.createElement("a");
     link.href = url;
-    link.download = "madison-ai-in-action-recap.html";
+    link.download = `madison-ai-in-action-recap-${design}.html`;
     link.click();
     URL.revokeObjectURL(url);
   }
@@ -79,10 +91,11 @@ export default function NewsletterEmailPrototype() {
           </p>
           <h1 className="font-serif text-4xl font-medium">AI In Action recap email</h1>
           <p className="text-secondary">
-            The same content as the email that went out, redesigned. It is built the way
-            email has to be, so it holds up in Gmail, Outlook and Apple Mail, on a phone or a
+            One newsletter in three designs, from mostly text to fully styled. The copy is the
+            same in each. They are built the way email has to be, so they hold up in Gmail, Outlook and Apple Mail, on a phone or a
             desktop. Copy the HTML into a HubSpot coded email template to send it.
           </p>
+          <DesignPicker value={design} onChange={setDesign} />
           <div className="flex flex-wrap items-center gap-3">
             <Button onClick={handleCopy}>
               {copy === "copied" ? <Check /> : <Copy />}

@@ -1,14 +1,17 @@
-import type { NewsletterContent } from "./template";
+import { CLIENT_PRESETS } from "./clients";
+import { NEW_CLIENTS_HEADING, type NewsletterContent } from "./core";
 
 /**
- * The AI In Action recap newsletter, word for word as it was sent. It is the
- * newsletter builder's example and the content of the redesign proposal page.
+ * The AI In Action recap newsletter: the copy that was sent, minus the feature
+ * news (feature drops go out on their own) and with newly signed clients in
+ * place of the general customer seals. It is the newsletter builder's example
+ * and the content of the redesign proposal page.
  */
 export const AI_IN_ACTION_RECAP: NewsletterContent = {
+  design: "simple",
   subject: "AI In Action Recap: How 3 Cities are AI-Powering their 311 Service & Operations",
-  preheader: "Three practical 311 use cases, plus what’s new in Madison",
+  preheader: "Three practical 311 use cases, plus what’s coming up next",
   hero: {
-    tagline: "Powering Local Governments",
     kicker: "Did you miss last week's AI In Action? Recap below.",
     eyebrow: "From AI In Action on 11/5",
     title: "How 3 Cities are AI-Powering their **311** Service & Operations",
@@ -45,7 +48,7 @@ export const AI_IN_ACTION_RECAP: NewsletterContent = {
   },
   recap: {
     show: true,
-    buttonLabel: "Full Session Recap →",
+    buttonLabel: "Full Session Recap",
     buttonUrl: "https://madisonai.com/ai-powering-services-threefold/",
     partnerLabel: "Threefold AI | www.threefold.ai",
     partnerUrl: "https://www.threefold.ai",
@@ -53,8 +56,6 @@ export const AI_IN_ACTION_RECAP: NewsletterContent = {
   upNext: {
     show: true,
     label: "Up Next",
-    month: "Nov",
-    day: "19",
     title: "AI In Action | Records Request & Transparency Portal",
     body: "A resident asks for every email about the new park. That one request can run past 3,000 records, with a statutory clock already ticking. Now picture that resident finding the answer on your website, source documents attached, before a request ever lands in your inbox. **Let residents find it first. Fulfill the rest with the team you have.**",
     bullets: [
@@ -68,35 +69,16 @@ export const AI_IN_ACTION_RECAP: NewsletterContent = {
       },
     ],
     whenLabel: "When",
-    when: "Thu, November 19 -\n10:00am PT | 1:00pm ET",
+    when: "Thu, November 19 - 10:00am PT | 1:00pm ET",
     buttonLabel: "Grab calendar invitation",
     buttonUrl: "https://madisonai.com/foia-peer-share-invite_2/",
   },
-  features: {
+  newClients: {
     show: true,
-    label: "Now You Can",
-    heading: "Features that make your workday better.",
-    items: [
-      {
-        icon: "search",
-        lead: "Search your chat history.",
-        body: "Find past work without scrolling. Search covers conversation titles and the full text of your messages. Each result shows how often your term appears, highlighted in context, so you know which conversation to open.",
-      },
-      {
-        icon: "table",
-        lead: "Export your tables to Excel.",
-        body: "Turn every table in a conversation, from permit lists to budget comparisons, into one Excel workbook. No more copying table by table. Each export also lists the documents Madison cited, once each and linked to the source, so your work is easy to verify and share.",
-      },
-      {
-        icon: "paperclip",
-        lead: "Smoother work with your own attached files.",
-        body: "Ask follow-up questions about an attached file without re-attaching it. Madison reads more of each spreadsheet, skips hidden columns, and shows totals, dates, and percentages the way they appear in Excel. Paste several screenshots and each one stays its own image.",
-      },
-    ],
-  },
-  family: {
-    show: true,
-    label: "Part of the Madison AI Family",
+    heading: NEW_CLIENTS_HEADING,
+    items: ["Village of DeForest, WI", "City of Centerville, OH", "City of Newark, CA"].flatMap(
+      (name) => CLIENT_PRESETS.filter((client) => client.name === name),
+    ),
   },
   events: {
     show: true,
@@ -107,7 +89,7 @@ export const AI_IN_ACTION_RECAP: NewsletterContent = {
       { date: "Nov 30-Dec 4", name: "CCBSA Conference", place: "Chula Vista, CA" },
     ],
     connectLine: "If you're there too, let's connect.",
-    buttonLabel: "Let's meet up →",
+    buttonLabel: "Let's meet up",
     buttonUrl: "mailto:kendal@madisonai.com",
   },
   footer: {
@@ -119,10 +101,10 @@ export const AI_IN_ACTION_RECAP: NewsletterContent = {
 
 /** A blank newsletter: the same sections, ready to fill in. */
 export const BLANK_NEWSLETTER: NewsletterContent = {
+  design: "simple",
   subject: "",
   preheader: "",
   hero: {
-    tagline: "Powering Local Governments",
     kicker: "",
     eyebrow: "",
     title: "",
@@ -136,8 +118,6 @@ export const BLANK_NEWSLETTER: NewsletterContent = {
   upNext: {
     show: true,
     label: "Up Next",
-    month: "",
-    day: "",
     title: "",
     body: "",
     bullets: [],
@@ -146,13 +126,11 @@ export const BLANK_NEWSLETTER: NewsletterContent = {
     buttonLabel: "",
     buttonUrl: "",
   },
-  features: {
+  newClients: {
     show: true,
-    label: "Now You Can",
-    heading: "",
-    items: [{ icon: "sparkles", lead: "", body: "" }],
+    heading: NEW_CLIENTS_HEADING,
+    items: [{ name: "", logoUrl: "", url: "" }],
   },
-  family: { show: true, label: "Part of the Madison AI Family" },
   events: {
     show: true,
     heading: "Where to Find Us",
