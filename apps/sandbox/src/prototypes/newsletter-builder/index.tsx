@@ -20,21 +20,17 @@ import {
 import { Badge } from "@madison/ui/badge";
 import { Button } from "@madison/ui/button";
 import { cn } from "@madison/ui/utils";
-import { PasswordGate } from "../../content/client-stories/password-gate";
 import { AI_IN_ACTION_RECAP, BLANK_NEWSLETTER } from "../../content/newsletter/example";
-import {
-  NewsletterSchema,
-  renderNewsletter,
-  toPreview,
-  type NewsletterContent,
-} from "../../content/newsletter/template";
+import { NewsletterSchema, type NewsletterContent } from "../../content/newsletter/core";
+import { DesignPicker } from "../../content/newsletter/design-picker";
+import { NewsletterGate } from "../../content/newsletter/gate";
+import { renderNewsletter, toPreview } from "../../content/newsletter/template";
 import {
   BasicsSection,
   EventsSection,
-  FamilySection,
-  FeaturesSection,
   FooterSection,
   HeroSection,
+  NewClientsSection,
   RecapSection,
   TakeawaysSection,
   UpNextSection,
@@ -48,13 +44,6 @@ import {
 // ============================================================================
 
 const DRAFT_KEY = "madison-newsletter-builder:draft";
-
-// The builder is an internal tool, so it sits behind the team password. Only a
-// salted hash lives here; see password-gate.tsx for what the gate does and
-// doesn't protect. To change the password, replace this with the SHA-256 (hex)
-// of "newsletter-builder:<new password>".
-const GATE_ID = "newsletter-builder";
-const PASSWORD_HASH = "a84fba552a97fb31c0fb1eb45962d64a78c3adcd51c82bec90fbc3a3ca6358b3";
 
 type Width = "desktop" | "phone";
 type CopyState = "idle" | "copied" | "failed";
@@ -157,15 +146,9 @@ function StartOver({ onPick }: { onPick: (content: NewsletterContent) => void })
 
 export default function NewsletterBuilderPrototype() {
   return (
-    <PasswordGate
-      storyId={GATE_ID}
-      passwordHash={PASSWORD_HASH}
-      pageName="the newsletter builder"
-      submitLabel="Open the builder"
-      activeNavItem={null}
-    >
+    <NewsletterGate pageName="the newsletter builder" submitLabel="Open the builder">
       <NewsletterBuilder />
-    </PasswordGate>
+    </NewsletterGate>
   );
 }
 
@@ -228,13 +211,16 @@ function NewsletterBuilder() {
             </p>
             <h1 className="font-serif text-4xl font-medium">Write it. Get the email.</h1>
             <p className="text-secondary">
-              Fill in the copy for each part of the newsletter and the email builds itself in the
-              Madison design. When it looks right, copy the HTML into a HubSpot coded email
+              Pick a design, fill in the copy for each part, and the email builds itself. You can
+              switch designs at any time; the copy stays the same. When it looks right, copy the HTML into a HubSpot coded email
               template. Your draft is saved in this browser as you type.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <StartOver onPick={setContent} />
+            <StartOver
+              // A new newsletter keeps the design that's picked.
+              onPick={(next) => setContent((c) => ({ ...next, design: c.design }))}
+            />
             <Button variant="outline" onClick={handleDownload}>
               <Download />
               Download .html
@@ -251,8 +237,12 @@ function NewsletterBuilder() {
           </p>
         ) : null}
 
-        <div className="grid items-start gap-8 lg:grid-cols-2">
-          <div className="overflow-hidden rounded-lg border border-default bg-surface shadow-sm">
+        <div className="mb-8 max-w-4xl">
+          <DesignPicker value={content.design} onChange={update("design")} />
+        </div>
+
+        <div className="grid items-start gap-8 lg:grid-cols-5">
+          <div className="overflow-hidden lg:col-span-2 rounded-lg border border-default bg-surface shadow-sm">
             <Accordion type="multiple" defaultValue={["basics", "hero"]}>
               <Part value="basics" title="Subject and preview line">
                 <BasicsSection
@@ -267,17 +257,14 @@ function NewsletterBuilder() {
               <Part value="takeaways" title="Numbered takeaways" off={!content.takeaways.show}>
                 <TakeawaysSection value={content.takeaways} onChange={update("takeaways")} />
               </Part>
-              <Part value="recap" title="Button box" off={!content.recap.show}>
+              <Part value="recap" title="Recap button" off={!content.recap.show}>
                 <RecapSection value={content.recap} onChange={update("recap")} />
               </Part>
-              <Part value="upNext" title="Up next: event card" off={!content.upNext.show}>
+              <Part value="upNext" title="Up next: event" off={!content.upNext.show}>
                 <UpNextSection value={content.upNext} onChange={update("upNext")} />
               </Part>
-              <Part value="features" title="Features" off={!content.features.show}>
-                <FeaturesSection value={content.features} onChange={update("features")} />
-              </Part>
-              <Part value="family" title="Customer seals" off={!content.family.show}>
-                <FamilySection value={content.family} onChange={update("family")} />
+              <Part value="newClients" title="Newly signed clients" off={!content.newClients.show}>
+                <NewClientsSection value={content.newClients} onChange={update("newClients")} />
               </Part>
               <Part value="events" title="Where to find us" off={!content.events.show}>
                 <EventsSection value={content.events} onChange={update("events")} />
@@ -288,7 +275,7 @@ function NewsletterBuilder() {
             </Accordion>
           </div>
 
-          <div className="space-y-3 lg:sticky lg:top-6">
+          <div className="space-y-3 lg:sticky lg:top-6 lg:col-span-3">
             <div className="flex items-center justify-between gap-4">
               <p className="text-sm text-secondary">
                 Live preview. Images show here; in real inboxes they load from madisonai.com.

@@ -1,27 +1,5 @@
 import { useId, type ReactNode } from "react";
-import {
-  ArrowDown,
-  ArrowUp,
-  Calendar,
-  ChartColumn,
-  Clock,
-  FileText,
-  Globe,
-  Lightbulb,
-  Mail,
-  MapPin,
-  MessageSquare,
-  Paperclip,
-  Plus,
-  Search,
-  ShieldCheck,
-  Sparkles,
-  Table,
-  Trash2,
-  Users,
-  Zap,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
 import { Button } from "@madison/ui/button";
 import { Input } from "@madison/ui/input";
 import { Label } from "@madison/ui/label";
@@ -34,7 +12,8 @@ import {
 } from "@madison/ui/select";
 import { Switch } from "@madison/ui/switch";
 import { Textarea } from "@madison/ui/textarea";
-import { FEATURE_ICONS, safeUrl, type FeatureIcon } from "../../content/newsletter/template";
+import { CLIENT_PRESETS } from "../../content/newsletter/clients";
+import { safeUrl, type NewClient } from "../../content/newsletter/core";
 
 // Small form pieces for the newsletter builder. Each is a plain controlled
 // field: it shows `value` and reports changes, nothing more.
@@ -140,56 +119,39 @@ export function Row({ children }: { children: ReactNode }) {
   return <div className="grid gap-4 sm:grid-cols-2">{children}</div>;
 }
 
-const ICONS: Record<FeatureIcon, { Icon: LucideIcon; name: string }> = {
-  search: { Icon: Search, name: "Search" },
-  table: { Icon: Table, name: "Table" },
-  paperclip: { Icon: Paperclip, name: "Paperclip" },
-  calendar: { Icon: Calendar, name: "Calendar" },
-  "file-text": { Icon: FileText, name: "Document" },
-  users: { Icon: Users, name: "People" },
-  "shield-check": { Icon: ShieldCheck, name: "Shield" },
-  sparkles: { Icon: Sparkles, name: "Sparkles" },
-  zap: { Icon: Zap, name: "Lightning" },
-  "chart-column": { Icon: ChartColumn, name: "Chart" },
-  "message-square": { Icon: MessageSquare, name: "Message" },
-  lightbulb: { Icon: Lightbulb, name: "Lightbulb" },
-  clock: { Icon: Clock, name: "Clock" },
-  globe: { Icon: Globe, name: "Globe" },
-  mail: { Icon: Mail, name: "Mail" },
-  "map-pin": { Icon: MapPin, name: "Map pin" },
-};
+const ANOTHER_CLIENT = "another";
 
-const isFeatureIcon = (value: string): value is FeatureIcon =>
-  (FEATURE_ICONS as readonly string[]).includes(value);
-
-/** Picks one of the icons the email can show. */
-export function IconField({
+/** Picks an announced client, which fills in their name, logo and link. */
+export function ClientPicker({
   value,
-  onChange,
+  onPick,
 }: {
-  value: FeatureIcon;
-  onChange: (icon: FeatureIcon) => void;
+  value: NewClient;
+  onPick: (client: NewClient) => void;
 }) {
   const id = useId();
+  const picked = CLIENT_PRESETS.find((client) => client.logoUrl === value.logoUrl);
   return (
     <div className="space-y-1.5">
-      <Label htmlFor={id}>Icon</Label>
-      <Select value={value} onValueChange={(next) => isFeatureIcon(next) && onChange(next)}>
+      <Label htmlFor={id}>Client</Label>
+      <Select
+        value={picked?.name ?? ANOTHER_CLIENT}
+        onValueChange={(name) =>
+          onPick(
+            CLIENT_PRESETS.find((client) => client.name === name) ?? { name: "", logoUrl: "", url: "" },
+          )
+        }
+      >
         <SelectTrigger id={id}>
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
-          {FEATURE_ICONS.map((icon) => {
-            const { Icon, name } = ICONS[icon];
-            return (
-              <SelectItem key={icon} value={icon}>
-                <span className="flex items-center gap-inline">
-                  <Icon className="size-4 text-brand-accent" aria-hidden />
-                  {name}
-                </span>
-              </SelectItem>
-            );
-          })}
+          <SelectItem value={ANOTHER_CLIENT}>Another client (fill in below)</SelectItem>
+          {CLIENT_PRESETS.map((client) => (
+            <SelectItem key={client.name} value={client.name}>
+              {client.name}
+            </SelectItem>
+          ))}
         </SelectContent>
       </Select>
     </div>

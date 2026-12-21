@@ -1,6 +1,6 @@
-import type { Feature, NewsletterContent } from "../../content/newsletter/template";
+import type { NewClient, NewsletterContent } from "../../content/newsletter/core";
 import {
-  IconField,
+  ClientPicker,
   LinkField,
   ListEditor,
   Row,
@@ -17,7 +17,7 @@ interface SectionProps<K extends keyof NewsletterContent> {
   onChange: (value: NewsletterContent[K]) => void;
 }
 
-const HIGHLIGHT_HINT = "Wrap words in **double asterisks** to highlight them.";
+const BOLD_HINT = "Wrap words in **double asterisks** to make them stand out.";
 
 export function BasicsSection({
   subject,
@@ -51,18 +51,14 @@ export function HeroSection({ value: h, onChange }: SectionProps<"hero">) {
   return (
     <div className="space-y-4">
       <TextField
-        label="Line beside the logo"
-        value={h.tagline}
-        onChange={(v) => set({ tagline: v })}
-      />
-      <TextField
-        label="Pill above the title"
+        label="Line above the title"
         value={h.kicker}
         onChange={(v) => set({ kicker: v })}
         placeholder="Did you miss last week's AI In Action? Recap below."
+        hint="Shown in the Simple and Balanced designs."
       />
       <TextField
-        label="Small line above the title"
+        label="Line under the title"
         value={h.eyebrow}
         onChange={(v) => set({ eyebrow: v })}
         placeholder="From AI In Action on 11/5"
@@ -72,20 +68,20 @@ export function HeroSection({ value: h, onChange }: SectionProps<"hero">) {
         rows={2}
         value={h.title}
         onChange={(v) => set({ title: v })}
-        hint={HIGHLIGHT_HINT}
+        hint="Wrap a word in **double asterisks** to turn it blue in the Balanced and Bold designs."
       />
       <TextAreaField
         label="Intro"
         rows={5}
         value={h.intro}
         onChange={(v) => set({ intro: v })}
-        hint="Leave an empty line between paragraphs."
+        hint={`${BOLD_HINT} Leave an empty line between paragraphs.`}
       />
       <LinkField
         label="Cover image"
         value={h.imageUrl}
         onChange={(v) => set({ imageUrl: v })}
-        hint="A link to an image that's already online, for example from HubSpot's file manager. 1120 × 630 works best."
+        hint="A link to an image that's already online, for example from HubSpot's file manager. 1280 × 720 works best."
       />
       <Row>
         <TextField
@@ -109,7 +105,7 @@ export function TakeawaysSection({ value: t, onChange }: SectionProps<"takeaways
     <div className="space-y-4">
       <SectionSwitch checked={t.show} onChange={(show) => onChange({ ...t, show })} />
       <p className="text-sm text-secondary">
-        A numbered list under the cover image. Each item has a bold first line.
+        A numbered list under the intro. Each item has a bold first line.
       </p>
       <ListEditor
         noun="Takeaway"
@@ -124,7 +120,7 @@ export function TakeawaysSection({ value: t, onChange }: SectionProps<"takeaways
               label="Text"
               value={item.body}
               onChange={(v) => update({ ...item, body: v })}
-              hint={HIGHLIGHT_HINT}
+              hint={BOLD_HINT}
             />
           </>
         )}
@@ -138,9 +134,9 @@ export function RecapSection({ value: r, onChange }: SectionProps<"recap">) {
   return (
     <div className="space-y-4">
       <SectionSwitch checked={r.show} onChange={(show) => set({ show })} />
-      <p className="text-sm text-secondary">A dark box with a blue button, and an optional partner link.</p>
+      <p className="text-sm text-secondary">A blue button, with an optional partner link under it.</p>
       <Row>
-        <TextField label="Button text" value={r.buttonLabel} onChange={(v) => set({ buttonLabel: v })} placeholder="Full Session Recap →" />
+        <TextField label="Button text" value={r.buttonLabel} onChange={(v) => set({ buttonLabel: v })} placeholder="Full Session Recap" />
         <LinkField label="Button links to" value={r.buttonUrl} onChange={(v) => set({ buttonUrl: v })} />
       </Row>
       <Row>
@@ -157,20 +153,16 @@ export function UpNextSection({ value: u, onChange }: SectionProps<"upNext">) {
     <div className="space-y-4">
       <SectionSwitch checked={u.show} onChange={(show) => set({ show })} />
       <TextField label="Section label" value={u.label} onChange={(v) => set({ label: v })} />
-      <Row>
-        <TextField label="Month" value={u.month} onChange={(v) => set({ month: v })} placeholder="Nov" hint="Shown on the calendar tile." />
-        <TextField label="Day" value={u.day} onChange={(v) => set({ day: v })} placeholder="19" />
-      </Row>
       <TextField label="Title" value={u.title} onChange={(v) => set({ title: v })} />
       <TextAreaField
         label="Text"
         rows={5}
         value={u.body}
         onChange={(v) => set({ body: v })}
-        hint={`${HIGHLIGHT_HINT} Leave an empty line between paragraphs.`}
+        hint={`${BOLD_HINT} Leave an empty line between paragraphs.`}
       />
       <div className="space-y-2">
-        <p className="text-sm font-medium text-primary">Arrow points</p>
+        <p className="text-sm font-medium text-primary">Key points</p>
         <ListEditor
           noun="Point"
           items={u.bullets}
@@ -187,12 +179,11 @@ export function UpNextSection({ value: u, onChange }: SectionProps<"upNext">) {
       </div>
       <Row>
         <TextField label="Date label" value={u.whenLabel} onChange={(v) => set({ whenLabel: v })} />
-        <TextAreaField
+        <TextField
           label="Date and time"
-          rows={2}
           value={u.when}
           onChange={(v) => set({ when: v })}
-          placeholder={"Thu, November 19 -\n10:00am PT | 1:00pm ET"}
+          placeholder="Thu, November 19 - 10:00am PT | 1:00pm ET"
         />
       </Row>
       <Row>
@@ -203,45 +194,40 @@ export function UpNextSection({ value: u, onChange }: SectionProps<"upNext">) {
   );
 }
 
-export function FeaturesSection({ value: f, onChange }: SectionProps<"features">) {
-  const set = (patch: Partial<typeof f>) => onChange({ ...f, ...patch });
+export function NewClientsSection({ value: n, onChange }: SectionProps<"newClients">) {
+  const set = (patch: Partial<typeof n>) => onChange({ ...n, ...patch });
   return (
     <div className="space-y-4">
-      <SectionSwitch checked={f.show} onChange={(show) => set({ show })} />
-      <Row>
-        <TextField label="Section label" value={f.label} onChange={(v) => set({ label: v })} />
-        <TextField label="Heading" value={f.heading} onChange={(v) => set({ heading: v })} />
-      </Row>
+      <SectionSwitch checked={n.show} onChange={(show) => set({ show })} />
+      <p className="text-sm text-secondary">
+        Welcomes the clients who signed most recently, three to a row.
+      </p>
+      <TextField label="Heading" value={n.heading} onChange={(v) => set({ heading: v })} />
       <ListEditor
-        noun="Feature"
-        items={f.items}
+        noun="Client"
+        items={n.items}
         onChange={(items) => set({ items })}
-        blank={(): Feature => ({ icon: "sparkles", lead: "", body: "" })}
+        blank={(): NewClient => ({ name: "", logoUrl: "", url: "" })}
       >
         {(item, update) => (
           <>
-            <Row>
-              <IconField value={item.icon} onChange={(icon) => update({ ...item, icon })} />
-              <TextField label="Bold first line" value={item.lead} onChange={(v) => update({ ...item, lead: v })} />
-            </Row>
-            <TextAreaField label="Text" rows={4} value={item.body} onChange={(v) => update({ ...item, body: v })} hint={HIGHLIGHT_HINT} />
+            <ClientPicker value={item} onPick={update} />
+            <TextField label="Name" value={item.name} onChange={(v) => update({ ...item, name: v })} placeholder="City of Newark, CA" />
+            <LinkField
+              label="Logo"
+              value={item.logoUrl}
+              onChange={(v) => update({ ...item, logoUrl: v })}
+              hint="A link to a PNG or JPG that's already online. Most inboxes can't show SVG."
+            />
+            <LinkField
+              label="Links to (optional)"
+              value={item.url}
+              onChange={(v) => update({ ...item, url: v })}
+              hint="For example, their announcement page."
+            />
           </>
         )}
       </ListEditor>
-    </div>
-  );
-}
-
-export function FamilySection({ value: f, onChange }: SectionProps<"family">) {
-  return (
-    <div className="space-y-4">
-      <SectionSwitch checked={f.show} onChange={(show) => onChange({ ...f, show })} />
-      <TextField
-        label="Label above the seals"
-        value={f.label}
-        onChange={(v) => onChange({ ...f, label: v })}
-        hint="Shows the Beverly Hills, Centerville, Pitkin County and Palm Springs seals."
-      />
     </div>
   );
 }
@@ -270,8 +256,8 @@ export function EventsSection({ value: e, onChange }: SectionProps<"events">) {
       </ListEditor>
       <TextField label="Closing line" value={e.connectLine} onChange={(v) => set({ connectLine: v })} placeholder="If you're there too, let's connect." />
       <Row>
-        <TextField label="Button text" value={e.buttonLabel} onChange={(v) => set({ buttonLabel: v })} placeholder="Let's meet up →" />
-        <LinkField label="Button links to" value={e.buttonUrl} onChange={(v) => set({ buttonUrl: v })} placeholder="mailto:" />
+        <TextField label="Link text" value={e.buttonLabel} onChange={(v) => set({ buttonLabel: v })} placeholder="Let's meet up" />
+        <LinkField label="Link goes to" value={e.buttonUrl} onChange={(v) => set({ buttonUrl: v })} placeholder="mailto:" />
       </Row>
     </div>
   );

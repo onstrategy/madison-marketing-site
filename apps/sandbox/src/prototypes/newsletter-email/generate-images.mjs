@@ -36,7 +36,7 @@ const svgPng = (svg, width, file) => {
     .toFile(join(outDir, file));
 };
 
-// ── The Madison AI lockup, white wordmark, for the navy header and footer ──
+// ── The Madison AI lockup, white wordmark, for navy grounds ──
 const lockup = await readFile(join(src, "prototypes/landing/nav-footer-logo.tsx"), "utf8");
 const paths = (fn) => {
   const body = lockup.slice(lockup.indexOf(`function ${fn}`));
@@ -48,6 +48,27 @@ await svgPng(
   400,
   "madison-logo-white.png",
 );
+
+// The same lockup with a navy wordmark, for designs that open on a light sheet.
+await svgPng(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 909 116"><g fill="${NAVY}">${paths("WordmarkPaths")}</g>${paths("MarkPaths")}</svg>`,
+  400,
+  "madison-logo-navy.png",
+);
+
+// ── Client logos for "New to the Madison AI Family" ──
+// All on the same see-through square, so a row of names lines up whatever shape
+// the logos are. The list matches content/newsletter/clients.ts.
+const CLIENTS = [
+  "deforest", "centerville", "newark", "indian-wells", "prairie", "castle-pines", "herriman",
+  "fort-myers-beach", "cooper-city", "culver-city", "newport-beach", "dublin", "aspen", "milpitas",
+];
+for (const name of CLIENTS) {
+  await sharp(join(src, `prototypes/landing/logos/${name}.png`))
+    .resize({ width: 224, height: 224, fit: "contain", background: "#FFFFFF00" })
+    .png({ compressionLevel: 9 })
+    .toFile(join(outDir, `client-${name}.png`));
+}
 
 // ── The session cover, corners rounded over the navy it sits on ──
 const COVER_W = 1120;
@@ -65,7 +86,8 @@ await sharp({ create: { width: COVER_W, height: COVER_H, channels: 3, background
   .jpeg({ quality: 84, mozjpeg: true })
   .toFile(join(outDir, "cover-311-recap.jpg"));
 
-// ── Beverly Hills arrives as SVG; the other family seals are already PNG ──
+// ── Customer seals and feature icons: no longer in the template, kept for emails already sent.
+// Beverly Hills arrives as SVG; the other family seals are already PNG ──
 await svgPng(await readFile(join(here, "family-beverly-hills.svg"), "utf8"), 250, "family-beverly-hills.png");
 
 // ── Feature icons (Lucide 0.575), blue on a pale blue disc ──
@@ -77,7 +99,6 @@ const ICONS = {
     '<path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"/>',
   "map-pin":
     '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
-  // More choices for the newsletter builder's feature rows.
   "calendar":
     '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>',
   "file-text":
