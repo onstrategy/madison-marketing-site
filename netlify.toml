@@ -139,6 +139,11 @@
   to = "/onboarding-electeds/"
   status = 301
 
+[[redirects]]
+  from = "/Responsible_AI_From_Policy_to_Practice"
+  to = "/responsible-ai-from-policy-to-practice/"
+  status = 301
+
 # A retired personal booking page; links to it already out there reach the
 # general demo page.
 [[redirects]]
