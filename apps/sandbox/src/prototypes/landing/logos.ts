@@ -25,7 +25,6 @@ import pitkinCounty from "./logos/pitkin-county.webp";
 import prairie from "./logos/prairie.webp";
 import reno from "./logos/reno.webp";
 import sanLeandro from "./logos/san-leandro.webp";
-import stJohns from "./logos/st-johns.webp";
 import sunnyvale from "./logos/sunnyvale.webp";
 import surryCounty from "./logos/surry-county.webp";
 import tahoe from "./logos/tahoe.webp";
@@ -64,6 +63,5 @@ export const CLIENT_LOGOS: ClientLogo[] = [
   { src: chanhassen, name: "City of Chanhassen, Minnesota", width: 115, height: 140 },
   { src: prairie, name: "Grand Prairie, Texas", width: 288, height: 140 },
   { src: addison, name: "Town of Addison, Texas", width: 116, height: 140 },
-  { src: stJohns, name: "St. Johns County, Florida", width: 183, height: 140 },
   { src: surryCounty, name: "Surry County, North Carolina", width: 113, height: 140 },
 ];

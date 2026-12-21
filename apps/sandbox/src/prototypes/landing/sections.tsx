@@ -58,7 +58,7 @@ const PLATFORM_LINKS = [
     label: "Citywide AI",
     href: "/citywide-ai/",
     icon: Building2,
-    description: "One model grounded across every department's record.",
+    description: "One model grounded in your government's master record.",
   },
   {
     label: "AI for Community Development",
@@ -86,6 +86,50 @@ const PLATFORM_SECONDARY_LINKS = [
   { label: "Integrations", href: "/integrations/", icon: Plug },
   { label: "Accuracy", href: "/accuracy/", icon: Target },
   { label: "Sustainability", href: "/sustainability/", icon: Leaf },
+];
+
+// The Platform mega menu, in columns: what Madison does by department, what
+// sits underneath every module, and why it can be trusted. Links reuse the
+// module and foundation lists above so the menu and footer can't drift.
+const PLATFORM_MENU_SECTIONS = [
+  {
+    title: "Solutions by department",
+    items: PLATFORM_LINKS,
+  },
+  {
+    title: "The platform",
+    items: [
+      {
+        label: "Integrations",
+        href: "/integrations/",
+        icon: Plug,
+        description: "Connect the systems you already run, with nothing to replace.",
+      },
+      {
+        label: "Accuracy",
+        href: "/accuracy/",
+        icon: Target,
+        description: "Every answer cited to your record. 95% accurate on grounded answers.",
+      },
+    ],
+  },
+  {
+    title: "Trust",
+    items: [
+      {
+        label: "Security",
+        href: "/security/",
+        icon: ShieldCheck,
+        description: "Your data stays in your environment, and none of it leaves.",
+      },
+      {
+        label: "Sustainability",
+        href: "/sustainability/",
+        icon: Leaf,
+        description: "About 5 gallons of gas a year per agency, measured and published.",
+      },
+    ],
+  },
 ];
 
 const COMPANY_LINKS = [
@@ -174,6 +218,14 @@ export function Nav({
           label="Platform"
           items={PLATFORM_LINKS}
           secondaryItems={PLATFORM_SECONDARY_LINKS}
+          sections={PLATFORM_MENU_SECTIONS}
+          feature={{
+            title: "See how we can build your Government Brain\u00AE",
+            description:
+              "Madison turns your agency\u2019s own records into an assistant for everything from staff reports to public records requests.",
+            href: "/demo/",
+            cta: "Book a demo",
+          }}
           variant="mega"
           active={platformActive}
         />

@@ -47,7 +47,12 @@ export {
   NavbarMobileTrigger,
   NavbarMobileMenu,
 } from "./navbar";
-export { NavDropdown, type NavDropdownItem } from "./nav-dropdown";
+export {
+  NavDropdown,
+  type NavDropdownItem,
+  type NavDropdownSection,
+  type NavDropdownFeature,
+} from "./nav-dropdown";
 export { Logo, LogoMark } from "./logo";
 export { PromptDemo, type PromptDemoItem } from "./prompt-demo";
 // @gen:promote anchor — `bun run gen:promote` inserts new primitive exports above this line.
