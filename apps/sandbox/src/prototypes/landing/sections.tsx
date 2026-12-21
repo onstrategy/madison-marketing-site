@@ -9,6 +9,7 @@ import {
   LandPlot,
   FileSignature,
   FileSearch,
+  Leaf,
   Plug,
   Target,
   type LucideIcon,
@@ -84,6 +85,7 @@ const PLATFORM_LINKS = [
 const PLATFORM_SECONDARY_LINKS = [
   { label: "Integrations", href: "/integrations/", icon: Plug },
   { label: "Accuracy", href: "/accuracy/", icon: Target },
+  { label: "Sustainability", href: "/sustainability/", icon: Leaf },
 ];
 
 const COMPANY_LINKS = [
@@ -371,6 +373,7 @@ const CAPABILITIES = [
 const CAPABILITIES_LINKS = [
   { label: "Integrations", href: "/integrations/", icon: Plug },
   { label: "Accuracy", href: "/accuracy/", icon: Target },
+  { label: "Sustainability", href: "/sustainability/", icon: Leaf },
 ];
 
 export function Capabilities() {

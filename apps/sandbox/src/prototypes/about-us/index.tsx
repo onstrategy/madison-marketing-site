@@ -7,7 +7,7 @@ import heroTeam from "./hero-team.avif";
 import erica from "./team/erica.webp";
 import todd from "./team/todd.webp";
 import tom from "./team/tom.webp";
-import kristine from "./team/kristine.webp";
+import kristine from "./team/kristine.jpg";
 import mark from "./team/mark.jpeg";
 import kim from "./team/kim.webp";
 import kendal from "./team/kendal.webp";

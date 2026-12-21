@@ -287,6 +287,8 @@ interface SectionHeadingProps {
    *  step-down) without touching every other section that renders through
    *  this shared component. Defaults to the standard responsive sizing. */
   titleClassName?: string;
+  /** Extra classes for the blurb paragraph, e.g. to keep it on one line. */
+  blurbClassName?: string;
 }
 
 export function SectionHeading({
@@ -296,6 +298,7 @@ export function SectionHeading({
   align = "left",
   className,
   titleClassName = "text-3xl md:text-4xl",
+  blurbClassName,
 }: SectionHeadingProps) {
   return (
     <div
@@ -315,7 +318,9 @@ export function SectionHeading({
         {title}
       </h2>
       {blurb ? (
-        <p className="mt-4 text-pretty text-lg text-secondary">{blurb}</p>
+        <p className={cn("mt-4 text-pretty text-lg text-secondary", blurbClassName)}>
+          {blurb}
+        </p>
       ) : null}
     </div>
   );
