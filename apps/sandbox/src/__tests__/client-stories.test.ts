@@ -149,10 +149,6 @@ describe("client story collection", () => {
           path: "/culver-city-partners-with-madison-ai/",
         },
         {
-          id: "newport-beach-pilots-ai-assistant",
-          path: "/newport-beach-pilots-ai-assistant/",
-        },
-        {
           id: "city-of-dublin-launches-madison-ai",
           path: "/city-of-dublin-launches-madison-ai/",
         },

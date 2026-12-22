@@ -144,6 +144,12 @@
   to = "/responsible-ai-from-policy-to-practice/"
   status = 301
 
+# The Newport Beach announcement was taken down; old links land on the listing.
+[[redirects]]
+  from = "/newport-beach-pilots-ai-assistant"
+  to = "/client-stories/"
+  status = 302
+
 # A retired personal booking page; links to it already out there reach the
 # general demo page.
 [[redirects]]

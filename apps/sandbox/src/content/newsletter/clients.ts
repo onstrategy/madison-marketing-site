@@ -23,7 +23,6 @@ export const CLIENT_PRESETS: NewClient[] = [
   client("Town of Fort Myers Beach, FL", "fort-myers-beach", "town-of-fort-myers-beach-taps-madison-ai"),
   client("Cooper City, FL", "cooper-city", "cooper-city-launches-pilot-program"),
   client("Culver City, CA", "culver-city", "culver-city-partners-with-madison-ai"),
-  client("City of Newport Beach, CA", "newport-beach", "newport-beach-pilots-ai-assistant"),
   client("City of Dublin, OH", "dublin", "city-of-dublin-launches-madison-ai"),
   client("City of Aspen, CO", "aspen", "the-city-of-aspen-co-taps-madison-ai"),
   client("City of Milpitas, CA", "milpitas", "milpitas-pilot"),
