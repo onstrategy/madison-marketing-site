@@ -62,12 +62,18 @@ interface NavFooterLogoProps extends React.ComponentProps<"span"> {
    *  Defaults to the lockup's standard fixed size (188x24 at the
    *  viewBox's native aspect ratio). */
   svgClassName?: string;
+  /** Which wordmark to draw. `"auto"` (default) follows the ambient
+   *  .dark/.light scope. `"dark"` always draws the navy wordmark, for a light
+   *  card inside a dark section, where any `.dark` ancestor would otherwise
+   *  switch it to white. */
+  wordmark?: "auto" | "dark";
 }
 
 /** The updated Madison lockup for the nav and footer — see file header for scope. */
 function NavFooterLogo({
   className,
   svgClassName = "w-47 h-auto",
+  wordmark = "auto",
   ...props
 }: NavFooterLogoProps) {
   return (
@@ -81,12 +87,14 @@ function NavFooterLogo({
         {/* Two copies of the wordmark, toggled by the ambient .dark/.light
             scope — same mechanism text-primary uses elsewhere, just with
             this logo's own fixed colors instead of a token. */}
-        <g fill="#202E3B" className="dark:hidden">
+        <g fill="#202E3B" className={wordmark === "auto" ? "dark:hidden" : undefined}>
           <WordmarkPaths />
         </g>
-        <g fill="white" className="hidden dark:block">
-          <WordmarkPaths />
-        </g>
+        {wordmark === "auto" ? (
+          <g fill="white" className="hidden dark:block">
+            <WordmarkPaths />
+          </g>
+        ) : null}
         <MarkPaths />
       </svg>
       <span className="sr-only">Madison Ai</span>
