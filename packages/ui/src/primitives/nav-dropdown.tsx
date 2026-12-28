@@ -24,6 +24,13 @@ export interface NavDropdownItem {
 export interface NavDropdownSection {
   title: string;
   items: NavDropdownItem[];
+  /**
+   * Gives this column more weight than its neighbours, for the destinations the
+   * menu exists to sell (e.g. "Solutions by department"): a brand column title,
+   * icons in filled brand tiles, and a divider separating it from the other
+   * columns. No background, so it stays a list like the rest of the panel.
+   */
+  featured?: boolean;
 }
 
 /** A highlighted call-out pinned to the end of the mega panel's columns. */
@@ -143,8 +150,16 @@ function NavDropdown({
               <>
               <div className="grid grid-cols-[1.6fr_1fr_1fr] gap-x-10">
                 {sections.map((section) => (
-                  <div key={section.title}>
-                    <div className="mb-4 font-sans text-xs font-normal uppercase tracking-widest text-muted">
+                  <div
+                    key={section.title}
+                    className={cn(section.featured && "-mr-5 border-r border-default pr-5")}
+                  >
+                    <div
+                      className={cn(
+                        "mb-4 font-sans text-xs font-normal uppercase tracking-widest",
+                        section.featured ? "font-semibold text-brand-accent" : "text-muted",
+                      )}
+                    >
                       {section.title}
                     </div>
                     <ul className="m-0 flex list-none flex-col gap-1 p-0">
@@ -156,7 +171,11 @@ function NavDropdown({
                               aria-current={item.active ? "page" : undefined}
                               className="group/item -mx-3 flex items-start gap-3 rounded-lg px-3 py-2.5 outline-none transition-colors hover:bg-hover focus-visible:ring-[length:var(--ring-width)] focus-visible:ring-brand/50"
                             >
-                              {item.icon ? (
+                              {item.icon && section.featured ? (
+                                <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-brand text-brand-fg">
+                                  <item.icon aria-hidden="true" className="size-4" />
+                                </span>
+                              ) : item.icon ? (
                                 <item.icon
                                   aria-hidden="true"
                                   className="mt-0.5 size-4.5 shrink-0 text-brand-accent"
