@@ -56,21 +56,18 @@ const percent = (value: number, total: number) => `${(value / total) * 100}%`;
  *  Stops for good as soon as the visitor takes hold of it. */
 function useSplit(inView: boolean) {
   const reduced = useReducedMotion();
-  const [split, setSplit] = useState(RESTING_SPLIT);
+  // null until the sweep starts or the visitor moves the divider.
+  const [position, setPosition] = useState<number | null>(null);
   const [held, setHeld] = useState(false);
 
   useEffect(() => {
-    if (reduced || held) return;
-    if (!inView) {
-      setSplit(100);
-      return;
-    }
+    if (reduced || held || !inView) return;
     const start = performance.now();
     let frame = 0;
     const tick = (now: number) => {
       const t = Math.min(1, Math.max(0, (now - start - 400) / 2600));
       const ease = (v: number) => (v < 0.5 ? 2 * v * v : 1 - (2 - 2 * v) ** 2 / 2);
-      setSplit(t < 0.65 ? 100 - 96 * ease(t / 0.65) : 4 + (RESTING_SPLIT - 4) * ease((t - 0.65) / 0.35));
+      setPosition(t < 0.65 ? 100 - 96 * ease(t / 0.65) : 4 + (RESTING_SPLIT - 4) * ease((t - 0.65) / 0.35));
       if (t < 1) frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
@@ -78,10 +75,10 @@ function useSplit(inView: boolean) {
   }, [inView, reduced, held]);
 
   return {
-    split,
+    split: position ?? (reduced ? RESTING_SPLIT : 100),
     hold: (value: number) => {
       setHeld(true);
-      setSplit(value);
+      setPosition(value);
     },
   };
 }
