@@ -7,11 +7,13 @@ import {
 } from "../../content/client-stories/page";
 import type { ClientStoryDocument } from "../../content/client-stories/schema";
 import { Nav, Footer } from "../landing/sections";
-import { Reveal, SectionHeading, useParallax } from "../landing/parts";
+import { Eyebrow, Reveal, SectionHeading } from "../landing/parts";
+import { ClientMap } from "./client-map";
 
 // Client Stories — the index page every "Client Stories" nav link points to.
-// A dark hero features the strongest story; every other card is derived from
-// the same validated collection entry as its detail page, so card copy, paths,
+// A dark hero maps where our clients are; under it, every story and announcement,
+// the featured one first. Each card is derived from the same validated collection
+// entry as its detail page, so card copy, paths,
 // and publication state cannot drift into a second hard-coded inventory.
 
 interface ClientStorySummary {
@@ -33,14 +35,6 @@ function kindFromKicker(kicker: string): ClientStorySummary["kind"] {
   return kicker === "New Deployment" ? "announcement" : "success";
 }
 
-function requireFeaturedStory(): ClientStoryDocument {
-  const featured = clientStories.find((story) => story.featured);
-  if (!featured) {
-    throw new Error("Client story collection must contain a featured entry");
-  }
-  return featured;
-}
-
 function toSummary(story: ClientStoryDocument): ClientStorySummary {
   return {
     title: story.card.title,
@@ -52,73 +46,27 @@ function toSummary(story: ClientStoryDocument): ClientStorySummary {
   };
 }
 
-const featuredStory = requireFeaturedStory();
-const featuredLogo = clientStoryLogo(featuredStory);
-if (!featuredLogo) {
-  throw new Error("The featured client story must include a card logo");
-}
-
-const FEATURED = {
-  clientName: featuredStory.card.clientName,
-  title: featuredStory.card.title,
-  oneLiner: featuredStory.card.summary,
-  logo: featuredLogo,
-  photo: clientStoryCardPhoto(featuredStory),
-  href: featuredStory.path,
-};
-
-const OTHER_STORIES: ClientStorySummary[] = clientStories
-  .filter((story) => story.id !== featuredStory.id && !story.unlisted)
+const STORIES: ClientStorySummary[] = clientStories
+  .filter((story) => !story.unlisted)
+  .sort((a, b) => Number(b.featured) - Number(a.featured))
   .map(toSummary);
 
-function FeaturedHero({ data }: { data: typeof FEATURED }) {
-  // Parallax: the photo drifts slower than the page scrolls. `sectionRef`
-  // measures the (untransformed) section; `imageRef`'s img is rendered 15%
-  // taller than its frame so the drift never exposes an edge — see
-  // `useParallax`'s doc comment in ../landing/parts.tsx.
-  const { sectionRef, imageRef } = useParallax<HTMLElement, HTMLImageElement>();
-
+function MapHero() {
   return (
-    <section
-      ref={sectionRef}
-      className="dark relative overflow-hidden border-b border-default bg-app"
-    >
-      <div className="absolute inset-0 overflow-hidden">
-        <img
-          ref={imageRef}
-          src={data.photo.url}
-          alt={data.photo.alt}
-          width={data.photo.width}
-          height={data.photo.height}
-          loading="lazy"
-          className="absolute inset-x-0 -top-[15%] h-[130%] w-full object-cover will-change-transform"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-app via-app/70 to-app/30" />
-      </div>
-      <div className="relative mx-auto max-w-6xl px-gutter pt-28 pb-24 lg:px-0 lg:pt-40">
-        <Reveal>
-          <div className="mb-6 flex items-center gap-3">
-            <LogoGlassBadge logo={data.logo} />
-            <span className="font-sans text-sm font-semibold text-secondary">
-              {data.clientName}
-            </span>
-          </div>
-          {/* Featured-story titles run just as long as individual client-story
-              pages' own (this pulls the same `card.title` copy) — same
-              mobile sizing as client-story-hero-intro's h1: text-3xl on
-              phones (one step up from the old text-2xl, to read as the
-              page's primary headline against the now-smaller "Every
-              customer..." heading below), unchanged from md up. */}
-          <h1 className="mb-8 max-w-3xl text-balance font-serif text-3xl font-medium tracking-tight text-primary md:text-4xl">
-            {data.title}
+    <section className="dark overflow-hidden border-b border-default bg-app">
+      <div className="mx-auto max-w-6xl px-gutter pt-28 pb-16 sm:pb-24 lg:px-0 lg:pt-32">
+        <Reveal className="text-center">
+          <Eyebrow className="mb-4 text-brand-accent">Client stories</Eyebrow>
+          <h1 className="font-serif text-5xl font-medium tracking-tight text-primary lg:text-display">
+            Governments like yours.
           </h1>
-          <a
-            href={data.href}
-            className="inline-flex items-center gap-2 rounded-full bg-brand px-6.5 py-3.75 text-base font-medium text-brand-fg transition-colors hover:bg-brand-hover"
-          >
-            Read the story <ArrowRight className="size-4" />
-          </a>
+          <p className="mx-auto mt-4 max-w-2xl text-balance text-lg text-secondary">
+            Madison AI is live in 80+ local governments. Here are some of them.
+          </p>
         </Reveal>
+        <div className="mx-auto mt-8 max-w-5xl lg:mt-10">
+          <ClientMap />
+        </div>
       </div>
     </section>
   );
@@ -129,14 +77,13 @@ function FeaturedHero({ data }: { data: typeof FEATURED }) {
  * logos are authored on white, and a warm/photo background underneath
  * would tint or wash them out — same reasoning as the homepage's logo
  * marquee), floating inside a frosted "glass" ring: a translucent white
- * disc with `backdrop-blur` so whatever's behind it (a card's photo, or
- * the featured hero's own dimmed background photo) softens through it —
+ * disc with `backdrop-blur` so whatever's behind it (the
+ * card's photo) softens through it —
  * same glass idiom as the platform pages' hero panel
  * (../platform-page/template.tsx). The ring sits close around the
  * circle (a ~14px gap) rather than a wide halo, so it reads as a rim on
- * the mark itself, not a separate shape. Unpositioned — CardLogoBadge
- * below adds the absolute-overlay placement for the grid; the featured
- * hero renders this directly inline instead.
+ * the mark itself, not a separate shape. CardLogoBadge below places it
+ * over a card's photo.
  */
 function LogoGlassBadge({ logo }: { logo: NonNullable<ClientStorySummary["logo"]> }) {
   return (
@@ -219,18 +166,17 @@ function StoryCard({ story }: { story: ClientStorySummary }) {
   );
 }
 
-function OtherStories({ data }: { data: ClientStorySummary[] }) {
+function StoryGrid({ data }: { data: ClientStorySummary[] }) {
   return (
     <section className="bg-app px-gutter py-21 sm:py-30">
       <div className="mx-auto max-w-6xl">
         <Reveal>
           <SectionHeading
-            eyebrow="More client stories"
+            eyebrow="Stories and announcements"
             title="Every customer is a community we serve."
             className="mb-12 max-w-2xl"
             // One step down from the shared default on phones only, so the
-            // featured hero title above reads as the page's primary
-            // headline; unchanged from sm up.
+            // hero title above reads as the page's primary headline.
             titleClassName="text-2xl sm:text-3xl md:text-4xl"
           />
         </Reveal>
@@ -251,8 +197,8 @@ export default function ClientStoriesPrototype() {
     <div className="min-h-screen bg-app text-primary">
       <Nav sectionAware />
       <main>
-        <FeaturedHero data={FEATURED} />
-        <OtherStories data={OTHER_STORIES} />
+        <MapHero />
+        <StoryGrid data={STORIES} />
       </main>
       <Footer />
     </div>
