@@ -81,6 +81,10 @@ export interface PlatformPageData {
     description: string;
     roles: PlatformPageRole[];
   };
+  /** An optional page-specific feature, rendered full width right after "How it
+   *  works" (e.g. video redaction on the Public Records page). Brings its own
+   *  <section>s. */
+  spotlight?: ReactNode;
   connectors: {
     eyebrow: string;
     title: string;
@@ -595,6 +599,7 @@ export function PlatformPageTemplate({ data }: { data: PlatformPageData }) {
         <div id="how-it-works">
           <HowItWorksSection data={data.howItWorks} />
         </div>
+        {data.spotlight}
         <ConnectorsSection data={data.connectors} />
         <WhatYouGetSection data={data.whatYouGet} />
         <SuiteSection data={data.suite} />

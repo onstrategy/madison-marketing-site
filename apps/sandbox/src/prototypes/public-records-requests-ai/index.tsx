@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { PlatformPageTemplate, type PlatformPageData } from "../platform-page/template";
 import { logosForCategory } from "../integrations/logos";
+import { VideoRedaction } from "./video-redaction";
 
 // AI for Public Records Requests — built on the same PlatformPageTemplate as
 // Community Development AI; see that prototype's index.tsx for the pattern.
@@ -111,6 +112,7 @@ const DATA: PlatformPageData = {
       },
     ],
   },
+  spotlight: <VideoRedaction />,
   connectors: {
     eyebrow: "Connected systems",
     title: "Instantly search and retrieve across your government's systems.",
