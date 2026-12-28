@@ -95,6 +95,7 @@ const PLATFORM_MENU_SECTIONS = [
   {
     title: "Solutions by department",
     items: PLATFORM_LINKS,
+    featured: true,
   },
   {
     title: "The platform",
