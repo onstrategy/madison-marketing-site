@@ -24,6 +24,7 @@ import { AI_IN_ACTION_RECAP, BLANK_NEWSLETTER } from "../../content/newsletter/e
 import { NewsletterSchema, type NewsletterContent } from "../../content/newsletter/core";
 import { DesignPicker } from "../../content/newsletter/design-picker";
 import { NewsletterGate } from "../../content/newsletter/gate";
+import { NewsletterTabs } from "../../content/newsletter/newsletter-tabs";
 import { renderNewsletter, toPreview } from "../../content/newsletter/template";
 import {
   BasicsSection,
@@ -201,6 +202,13 @@ function NewsletterBuilder() {
     URL.revokeObjectURL(url);
   }
 
+  const copyButton = (
+    <Button onClick={handleCopy}>
+      {copy === "copied" ? <Check /> : <Copy />}
+      {copy === "copied" ? "Copied" : "Copy HTML for HubSpot"}
+    </Button>
+  );
+
   return (
     <div className="min-h-screen bg-app text-primary">
       <div className="mx-auto max-w-screen-2xl px-gutter py-10">
@@ -212,8 +220,8 @@ function NewsletterBuilder() {
             <h1 className="font-serif text-4xl font-medium">Write it. Get the email.</h1>
             <p className="text-secondary">
               Pick a design, fill in the copy for each part, and the email builds itself. You can
-              switch designs at any time; the copy stays the same. When it looks right, copy the HTML into a HubSpot coded email
-              template. Your draft is saved in this browser as you type.
+              switch designs at any time; the copy stays the same. When it looks right, follow the
+              steps under “Send it from HubSpot”. Your draft is saved in this browser as you type.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
@@ -225,10 +233,7 @@ function NewsletterBuilder() {
               <Download />
               Download .html
             </Button>
-            <Button onClick={handleCopy}>
-              {copy === "copied" ? <Check /> : <Copy />}
-              {copy === "copied" ? "Copied" : "Copy HTML for HubSpot"}
-            </Button>
+            {copyButton}
           </div>
         </header>
         {copy === "failed" ? (
@@ -237,67 +242,69 @@ function NewsletterBuilder() {
           </p>
         ) : null}
 
-        <div className="mb-8 max-w-4xl">
-          <DesignPicker value={content.design} onChange={update("design")} />
-        </div>
-
-        <div className="grid items-start gap-8 lg:grid-cols-5">
-          <div className="overflow-hidden lg:col-span-2 rounded-lg border border-default bg-surface shadow-sm">
-            <Accordion type="multiple" defaultValue={["basics", "hero"]}>
-              <Part value="basics" title="Subject and preview line">
-                <BasicsSection
-                  subject={content.subject}
-                  preheader={content.preheader}
-                  onChange={(patch) => setContent((c) => ({ ...c, ...patch }))}
-                />
-              </Part>
-              <Part value="hero" title="Top: title, intro and cover image">
-                <HeroSection value={content.hero} onChange={update("hero")} />
-              </Part>
-              <Part value="takeaways" title="Numbered takeaways" off={!content.takeaways.show}>
-                <TakeawaysSection value={content.takeaways} onChange={update("takeaways")} />
-              </Part>
-              <Part value="recap" title="Recap button" off={!content.recap.show}>
-                <RecapSection value={content.recap} onChange={update("recap")} />
-              </Part>
-              <Part value="upNext" title="Up next: event" off={!content.upNext.show}>
-                <UpNextSection value={content.upNext} onChange={update("upNext")} />
-              </Part>
-              <Part value="newClients" title="Newly signed clients" off={!content.newClients.show}>
-                <NewClientsSection value={content.newClients} onChange={update("newClients")} />
-              </Part>
-              <Part value="events" title="Where to find us" off={!content.events.show}>
-                <EventsSection value={content.events} onChange={update("events")} />
-              </Part>
-              <Part value="footer" title="Footer">
-                <FooterSection value={content.footer} onChange={update("footer")} />
-              </Part>
-            </Accordion>
+        <NewsletterTabs toolLabel="Write it" subject={content.subject} copyButton={copyButton}>
+          <div className="mb-8 max-w-4xl">
+            <DesignPicker value={content.design} onChange={update("design")} />
           </div>
 
-          <div className="space-y-3 lg:sticky lg:top-6 lg:col-span-3">
-            <div className="flex items-center justify-between gap-4">
-              <p className="text-sm text-secondary">
-                Live preview. Images show here; in real inboxes they load from madisonai.com.
-              </p>
-              <div className="flex shrink-0 gap-1 rounded-md border border-default bg-surface p-1">
-                {(["desktop", "phone"] as const).map((option) => (
-                  <Button
-                    key={option}
-                    size="icon"
-                    variant={width === option ? "default" : "ghost"}
-                    aria-label={option === "desktop" ? "Desktop width" : "Phone width"}
-                    aria-pressed={width === option}
-                    onClick={() => setWidth(option)}
-                  >
-                    {option === "desktop" ? <Monitor /> : <Smartphone />}
-                  </Button>
-                ))}
-              </div>
+          <div className="grid items-start gap-8 lg:grid-cols-5">
+            <div className="overflow-hidden lg:col-span-2 rounded-lg border border-default bg-surface shadow-sm">
+              <Accordion type="multiple" defaultValue={["basics", "hero"]}>
+                <Part value="basics" title="Subject and preview line">
+                  <BasicsSection
+                    subject={content.subject}
+                    preheader={content.preheader}
+                    onChange={(patch) => setContent((c) => ({ ...c, ...patch }))}
+                  />
+                </Part>
+                <Part value="hero" title="Top: title, intro and cover image">
+                  <HeroSection value={content.hero} onChange={update("hero")} />
+                </Part>
+                <Part value="takeaways" title="Numbered takeaways" off={!content.takeaways.show}>
+                  <TakeawaysSection value={content.takeaways} onChange={update("takeaways")} />
+                </Part>
+                <Part value="recap" title="Recap button" off={!content.recap.show}>
+                  <RecapSection value={content.recap} onChange={update("recap")} />
+                </Part>
+                <Part value="upNext" title="Up next: event" off={!content.upNext.show}>
+                  <UpNextSection value={content.upNext} onChange={update("upNext")} />
+                </Part>
+                <Part value="newClients" title="Newly signed clients" off={!content.newClients.show}>
+                  <NewClientsSection value={content.newClients} onChange={update("newClients")} />
+                </Part>
+                <Part value="events" title="Where to find us" off={!content.events.show}>
+                  <EventsSection value={content.events} onChange={update("events")} />
+                </Part>
+                <Part value="footer" title="Footer">
+                  <FooterSection value={content.footer} onChange={update("footer")} />
+                </Part>
+              </Accordion>
             </div>
-            <EmailPreview html={html} width={width} />
+
+            <div className="space-y-3 lg:sticky lg:top-6 lg:col-span-3">
+              <div className="flex items-center justify-between gap-4">
+                <p className="text-sm text-secondary">
+                  Live preview. Images show here; in real inboxes they load from madisonai.com.
+                </p>
+                <div className="flex shrink-0 gap-1 rounded-md border border-default bg-surface p-1">
+                  {(["desktop", "phone"] as const).map((option) => (
+                    <Button
+                      key={option}
+                      size="icon"
+                      variant={width === option ? "default" : "ghost"}
+                      aria-label={option === "desktop" ? "Desktop width" : "Phone width"}
+                      aria-pressed={width === option}
+                      onClick={() => setWidth(option)}
+                    >
+                      {option === "desktop" ? <Monitor /> : <Smartphone />}
+                    </Button>
+                  ))}
+                </div>
+              </div>
+              <EmailPreview html={html} width={width} />
+            </div>
           </div>
-        </div>
+        </NewsletterTabs>
       </div>
     </div>
   );
